@@ -148,7 +148,7 @@ Fonte: https://pncp.gov.br/app/editais/00394544000185/2025/3117 (lido em 2026-11
 
 Pregão Eletrônico SRP nº 90135/2026 para fins de Registro de Preço para aquisição de TOBRAMICINA, 300MG, SOLUÇÃO PARA INALAÇÃO, para atender à solicitação da Coordenação-Geral do Componente Especializado da Assistência Farmacêutica - CGCEAF, conforme as especificações constantes do Termo de Referência
 
-Fonte: https://pncp.gov.br/app/editais/00394544000185/2026/2667 (lido em 2026-12-04)
+Fonte: https://pncp.gov.br/app/editais/00394544000185/2026/2667 (lido em 2026-12-05)
 
 - **Item anterior fracassado, deserto ou cancelado (mesmo principio ativo)** (alto, histórico de resultados): “item 1 (tobramicina): fracassado em PE 90088/2026, item 1, publicado em 2026-07-31”
 - **Permite empresa estrangeira ou nacional** (medio, EDITAL PE SRP 90135_2026 - TOBRAMICINA.pdf, p. 3): “3.5.12. Empresas estrangeiras que não tenham representação legal no Brasil com poderes expressos para receber citação e responder administrativa ou judicialmente;”
