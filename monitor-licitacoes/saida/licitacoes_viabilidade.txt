@@ -95,8 +95,8 @@ Nota | Cob. | Pregão / contratação        | Item | Medicamento               
   58 |  45% | 250005-90151-2025           |    2 | Prednisona                           | Fracassado
      a favor: admissão de produto sem registro: edital admite produto sem registro (provas não identificadas)
      contra:  prazo: sem prazo aberto (fracassado)
-  51 |  45% | PE 90135/2026               |    1 | TOBRAMICINA CONCENTRAÇAO: 300, FORMA | Propostas abertas
-     a favor: prazo: 12 dias até o fim das propostas (2026-12-17)
+  50 |  45% | PE 90135/2026               |    1 | TOBRAMICINA CONCENTRAÇAO: 300, FORMA | Propostas abertas
+     a favor: prazo: 11 dias até o fim das propostas (2026-12-17)
      contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes
   43 |  75% | 250005-162-2027             |    1 | IMUNOGLOBULINA HUMANA CONCENTRAÇÃO:  | Fracassado
      a favor: margem estimada: custo desembarcado R$ 475,73 contra mercado R$ 1.715,00 (margem +72%)
@@ -107,26 +107,24 @@ Nota | Cob. | Pregão / contratação        | Item | Medicamento               
   43 |  75% | PE 90114/2026               |    2 | Tolvaptana concentração: 30          | Em julgamento (aceitação, habilitação ou diligência)
      a favor: admissão de produto sem registro: edital admite produto sem registro (pré-qualificação OMS ou registro ICH)
      contra:  margem estimada: custo desembarcado R$ 14,87 contra edital R$ 8,86 (margem -68%); prazo: sem prazo aberto (em julgamento (aceitação, habilitação ou diligência))
-  43 |  45% | PE 90133/2026               |    1 | Pirfenidona concentração: 267        | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 4 dias até o fim das propostas (2026-12-09)
-  43 |  45% | PE 90133/2026               |    2 | Asciminibe concentração: 40          | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 4 dias até o fim das propostas (2026-12-09)
-  43 |  45% | PE 90133/2026               |    3 | Belinostate concentração: 500, forma | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 4 dias até o fim das propostas (2026-12-09)
-  43 |  45% | PE 90133/2026               |    4 | Talquetamabe concentração: 2, forma  | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 4 dias até o fim das propostas (2026-12-09)
-  43 |  45% | PE 90133/2026               |    5 | Talquetamabe concentração: 40, forma | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 4 dias até o fim das propostas (2026-12-09)
-  43 |  45% | PE 90133/2026               |    6 | LACOSAMIDA CONCENTRAÇÃO: 10, FORMA F | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 4 dias até o fim das propostas (2026-12-09)
-  43 |  45% | PE 90133/2026               |    7 | Zolbetuximabe concentração: 100, for | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 4 dias até o fim das propostas (2026-12-09)
-  43 |  45% | PE 90133/2026               |    8 | SOTATERCEPTE CONCENTRAÇÃO: 45, FORMA | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 4 dias até o fim das propostas (2026-12-09)
-  43 |  45% | PE 90133/2026               |    9 | Sotatercepte concentração: 60, forma | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 4 dias até o fim das propostas (2026-12-09)
-  41 |  45% | PE 90121/2026               |    1 | SILDENAFILA COMPOSIÇÃO: SAL CITRATO, | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 2 dias até o fim das propostas (2026-12-07)
+  42 |  45% | PE 90133/2026               |    1 | Pirfenidona concentração: 267        | Propostas abertas
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 3 dias até o fim das propostas (2026-12-09)
+  42 |  45% | PE 90133/2026               |    2 | Asciminibe concentração: 40          | Propostas abertas
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 3 dias até o fim das propostas (2026-12-09)
+  42 |  45% | PE 90133/2026               |    3 | Belinostate concentração: 500, forma | Propostas abertas
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 3 dias até o fim das propostas (2026-12-09)
+  42 |  45% | PE 90133/2026               |    4 | Talquetamabe concentração: 2, forma  | Propostas abertas
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 3 dias até o fim das propostas (2026-12-09)
+  42 |  45% | PE 90133/2026               |    5 | Talquetamabe concentração: 40, forma | Propostas abertas
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 3 dias até o fim das propostas (2026-12-09)
+  42 |  45% | PE 90133/2026               |    6 | LACOSAMIDA CONCENTRAÇÃO: 10, FORMA F | Propostas abertas
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 3 dias até o fim das propostas (2026-12-09)
+  42 |  45% | PE 90133/2026               |    7 | Zolbetuximabe concentração: 100, for | Propostas abertas
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 3 dias até o fim das propostas (2026-12-09)
+  42 |  45% | PE 90133/2026               |    8 | SOTATERCEPTE CONCENTRAÇÃO: 45, FORMA | Propostas abertas
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 3 dias até o fim das propostas (2026-12-09)
+  42 |  45% | PE 90133/2026               |    9 | Sotatercepte concentração: 60, forma | Propostas abertas
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 3 dias até o fim das propostas (2026-12-09)
   40 |  45% | 250005-90052-2026           |    1 | Rivastigmina                         | Homologado
      contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: sem prazo aberto (homologado)
   40 |  45% | 250005-90052-2026           |    2 | Gilteritinibe                        | Homologado
@@ -173,6 +171,8 @@ Nota | Cob. | Pregão / contratação        | Item | Medicamento               
      contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: sem prazo aberto (homologado)
   40 |  45% | PE 90109/2026               |    1 | COMPLEXO PROTROMBÍNICO ATIVIDADE: 50 | Fracassado
      contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: sem prazo aberto (fracassado)
+  40 |  45% | PE 90121/2026               |    1 | SILDENAFILA COMPOSIÇÃO: SAL CITRATO, | Propostas abertas
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 1 dias até o fim das propostas (2026-12-07)
   13 |  75% | 250005-441-2026             |    1 | CONCENTRADO DE FATOR DE COAGULAÇÃO F | Em julgamento (aceitação, habilitação ou diligência)
      contra:  admissão de produto sem registro: edital não indica admissão de produto sem registro; margem estimada: custo desembarcado R$ 1,18 contra mercado R$ 0,57 (margem -107%); prazo: sem prazo aberto (em julgamento (aceitação, habilitação ou diligência))
 Gravado: monitor-licitacoes/saida/licitacoes_viabilidade.csv
