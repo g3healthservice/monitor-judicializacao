@@ -102,6 +102,6 @@ PE 90133/2026 | contratação 250005-645-2026 | 6 pts | https://pncp.gov.br/app/
      9. Sotatercepte concentração: 60, forma farmacêutic        150 Frasco-Ampol Propostas abertas
 
 PE 90121/2026 | contratação 250005-738-2026 | 6 pts | https://pncp.gov.br/app/editais/00394544000185/2026/2497
-     1. SILDENAFILA COMPOSIÇÃO: SAL CITRATO, CONCENTRAÇÃ    682.300 Comprimido   Propostas abertas
+     1. SILDENAFILA COMPOSIÇÃO: SAL CITRATO, CONCENTRAÇÃ    682.300 Comprimido   Em julgamento (aceitação, habilitação ou diligência)
 
 Gravado: monitor-licitacoes/saida/licitacoes_itens.csv
