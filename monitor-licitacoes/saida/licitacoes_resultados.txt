@@ -19,13 +19,13 @@ PE 90078/2026 | contratação 250005-699-2026 | 13 pts | https://pncp.gov.br/app
    Ata 00202/2026: vigência 2026-10-07 a 2027-10-07
 
 PE 90086/2026 | contratação 250005-649-2026 | 13 pts | https://pncp.gov.br/app/editais/00394544000185/2026/1548
-     1. MERCAPTAMINA CONCENTRAÇÃO: 25                         7.200 Cápsula      Em julgamento (aceitação, habilitação ou diligência)
-     2. MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCEN    140.400 Cápsula      Em julgamento (aceitação, habilitação ou diligência)
-     3. MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCEN    194.400 Cápsula      Em julgamento (aceitação, habilitação ou diligência)
-     4. MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCEN    172.800 Cápsula      Em julgamento (aceitação, habilitação ou diligência)
-     5. MERCAPTAMINA CONCENTRAÇÃO: 5,5, FORMA FARMACÊUTI      3.300 Frasco 5 ML  Em julgamento (aceitação, habilitação ou diligência)
-     6. TOFERSEN CONCENTRAÇÃO: 6,7, FORMA FARMACÊUTICA:         240 Frasco 15 ML Em julgamento (aceitação, habilitação ou diligência)
-     7. SULTIAMO CONCENTRAÇÃO: 50                            27.000 Comprimido   Em julgamento (aceitação, habilitação ou diligência)
+     1. MERCAPTAMINA CONCENTRAÇÃO: 25                         7.200 Cápsula      Fracassado
+     2. MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCEN    140.400 Cápsula      Homologado | PHARMASIG DISTRIBUIDORA DE MEDICAMENTOS E PRO R$ 7,80/un
+     3. MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCEN    194.400 Cápsula      Homologado | KEMMI PHARMA LTDA R$ 180,53/un
+     4. MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCEN    172.800 Cápsula      Homologado | PHARMASIG DISTRIBUIDORA DE MEDICAMENTOS E PRO R$ 13,00/un
+     5. MERCAPTAMINA CONCENTRAÇÃO: 5,5, FORMA FARMACÊUTI      3.300 Frasco 5 ML  Homologado | MULTICARE PHARMACEUTICALS LTDA R$ 6.599,67/un
+     6. TOFERSEN CONCENTRAÇÃO: 6,7, FORMA FARMACÊUTICA:         240 Frasco 15 ML Fracassado
+     7. SULTIAMO CONCENTRAÇÃO: 50                            27.000 Comprimido   Homologado | STAR PHARMA IMPORTADORA E EXPORTADORA LTDA R$ 7,20/un
 
 250005-90059-2026 | contratação 250005-90059-2026 | 13 pts | https://pncp.gov.br/app/editais/00394544000185/2026/1233
      1. Ácido Cólico                                          5.400 Cápsula      Em julgamento (aceitação, habilitação ou diligência)
