@@ -52,7 +52,7 @@ Fonte: https://pncp.gov.br/app/editais/00394544000185/2026/1880 (lido em 2026-11
 Pregão eletrônico nº 90086/2026 para aquisição de MEDICAMENTOS PARA ATENDIMENTO DE DEMANDAS JUDICIAIS
 Contratação n° 20005-649/2026
 
-Fonte: https://pncp.gov.br/app/editais/00394544000185/2026/1548 (lido em 2026-12-08)
+Fonte: https://pncp.gov.br/app/editais/00394544000185/2026/1548 (lido em 2026-12-10)
 
 - **Cita importacao excepcional, RDC 203/2017 ou RDC 488/2021** (alto, EDITAL PE SRP 90086_2026 - DETERMINACOES JUDICIAIS 8.pdf, p. 42): “9.28. No caso de empresa com medicamento sem registro na ANVISA, sujeito à importação, em caráter de excepcionalidade: 9.28.1.”
 - **Admite expressamente produto sem registro na Anvisa** (alto, EDITAL PE SRP 90086_2026 - DETERMINACOES JUDICIAIS 8.pdf, p. 35): “registro no país de origem no caso de medicamento sem registro na ANVISA, sendo que, entre a data de fabricação e a data da entrega, não deverá ter transcorrido mais de 30% (trinta por cento) do prazo de validade do produto;”

@@ -1,30 +1,4 @@
-Licitações sem registro: 2 item(ns) sem sucesso, 10 outra(s) mudança(s)
-== Itens fracassados, desertos ou cancelados (2)
-- PE 90086/2026: item 1 (MERCAPTAMINA CONCENTRAÇÃO: 25): Em andamento → Fracassado
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
-- PE 90086/2026: item 6 (TOFERSEN CONCENTRAÇÃO: 6,7, FORMA FARMACÊUTICA: SO): Em andamento → Fracassado
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
+Licitações sem registro: sem novidades
+Nenhum alerta novo.
 
-== Outras mudanças (homologação, vencedor, ata) (10)
-- PE 90086/2026: item 2 (MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCENTR): Em andamento → Homologado
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
-- PE 90086/2026: item 3 (MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCENTR): Em andamento → Homologado
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
-- PE 90086/2026: item 4 (MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCENTR): Em andamento → Homologado
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
-- PE 90086/2026: item 5 (MERCAPTAMINA CONCENTRAÇÃO: 5,5, FORMA FARMACÊUTICA): Em andamento → Homologado
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
-- PE 90086/2026: item 7 (SULTIAMO CONCENTRAÇÃO: 50): Em andamento → Homologado
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
-- PE 90086/2026: item 2 (MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCENTR): vencedor PHARMASIG DISTRIBUIDORA DE MEDICAMENTOS E PRODUTOS HOSPITALARES LTDA (R$ 7.8 por unidade)
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
-- PE 90086/2026: item 3 (MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCENTR): vencedor KEMMI PHARMA LTDA (R$ 180.53 por unidade)
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
-- PE 90086/2026: item 4 (MERCAPTAMINA COMPOSIÇÃO: SAL BITARTARATO, CONCENTR): vencedor PHARMASIG DISTRIBUIDORA DE MEDICAMENTOS E PRODUTOS HOSPITALARES LTDA (R$ 13.0 por unidade)
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
-- PE 90086/2026: item 5 (MERCAPTAMINA CONCENTRAÇÃO: 5,5, FORMA FARMACÊUTICA): vencedor MULTICARE PHARMACEUTICALS LTDA (R$ 6599.67 por unidade)
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
-- PE 90086/2026: item 7 (SULTIAMO CONCENTRAÇÃO: 50): vencedor STAR PHARMA IMPORTADORA E EXPORTADORA LTDA (R$ 7.2 por unidade)
-  https://pncp.gov.br/app/editais/00394544000185/2026/1548
-
-12 alerta(s) novo(s), 12 pendente(s); enviado por: email
+0 alerta(s) novo(s), 0 pendente(s); enviado por: nada a enviar
