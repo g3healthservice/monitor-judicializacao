@@ -95,8 +95,8 @@ Nota | Cob. | Pregão / contratação        | Item | Medicamento               
   58 |  45% | 250005-90151-2025           |    2 | Prednisona                           | Fracassado
      a favor: admissão de produto sem registro: edital admite produto sem registro (provas não identificadas)
      contra:  prazo: sem prazo aberto (fracassado)
-  46 |  45% | PE 90135/2026               |    1 | TOBRAMICINA CONCENTRAÇAO: 300, FORMA | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 6 dias até o fim das propostas (2026-12-17)
+  45 |  45% | PE 90135/2026               |    1 | TOBRAMICINA CONCENTRAÇAO: 300, FORMA | Propostas abertas
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 5 dias até o fim das propostas (2026-12-17)
   43 |  75% | 250005-162-2027             |    1 | IMUNOGLOBULINA HUMANA CONCENTRAÇÃO:  | Fracassado
      a favor: margem estimada: custo desembarcado R$ 475,73 contra mercado R$ 1.715,00 (margem +72%)
      contra:  admissão de produto sem registro: edital não indica admissão de produto sem registro; prazo: sem prazo aberto (fracassado)
