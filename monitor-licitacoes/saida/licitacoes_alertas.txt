@@ -1,8 +1,6 @@
-Licitações sem registro: 2 outra(s) mudança(s)
-== Outras mudanças (homologação, vencedor, ata) (2)
-- PE 90121/2026: item 1 (SILDENAFILA COMPOSIÇÃO: SAL CITRATO, CONCENTRAÇÃO:): Em andamento → Homologado
-  https://pncp.gov.br/app/editais/00394544000185/2026/2497
-- PE 90121/2026: item 1 (SILDENAFILA COMPOSIÇÃO: SAL CITRATO, CONCENTRAÇÃO:): vencedor SAO LUCAS DISTRIBUIDORA DE PRODUTOS FARMACEUTICOS E HOSPITALARES LTDA (R$ 0.37 por unidade)
-  https://pncp.gov.br/app/editais/00394544000185/2026/2497
+Licitações sem registro: 1 prazo(s) em 48 h
+== Prazos a menos de 48 horas (1)
+- PE 90135/2026: Fim das propostas em 2026-12-17 10:00. Pregão Eletrônico SRP nº 90135/2026 para fins de Registro de Preço para aquisição de TOBRAMICINA, 300MG, SOLUÇÃO PARA INALAÇÃO, para atender à solicitação da Co
+  https://pncp.gov.br/app/editais/00394544000185/2026/2667
 
-2 alerta(s) novo(s), 2 pendente(s); enviado por: email
+1 alerta(s) novo(s), 1 pendente(s); enviado por: email

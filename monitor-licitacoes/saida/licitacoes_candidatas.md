@@ -168,7 +168,7 @@ Fonte: https://pncp.gov.br/app/editais/00394544000185/2026/2594 (lido em 2026-11
 
 SILDENAFILA, SAL CITRATO, 50MG
 
-Fonte: https://pncp.gov.br/app/editais/00394544000185/2026/2497 (lido em 2026-12-15)
+Fonte: https://pncp.gov.br/app/editais/00394544000185/2026/2497 (lido em 2026-12-16)
 
 - **Item anterior fracassado, deserto ou cancelado (mesmo principio ativo)** (alto, histórico de resultados): “item 1 (sildenafila): fracassado em PE 90085/2026, item 1, publicado em 2026-07-29; item 1 (sildenafila): fracassado em PE 90085/2026, item 2, publicado em 2026-07-29”
 - **Permite empresa estrangeira ou nacional** (medio, EDITAL PE SRP 90121_2026 - SIDELNAFILA CT 738.pdf, p. 3): “3.5.12. Empresas estrangeiras que não tenham representação legal no Brasil com poderes expressos para receber citação e responder administrativa ou judicialmente;”
