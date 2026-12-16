@@ -17,3 +17,4 @@
 2026-12-15T06:38 | 250005-165-2027 item 2 (Levofloxacino dosagem: 500): Em andamento → Homologado
 2026-12-15T06:38 | 250005-165-2027 item 1 (Levofloxacino dosagem: 500): vencedor EUROFARMA LABORATORIOS S.A. (R$ 0.54 por unidade)
 2026-12-15T06:38 | 250005-165-2027 item 2 (Levofloxacino dosagem: 500): vencedor EUROFARMA LABORATORIOS S.A. (R$ 0.54 por unidade)
+2026-12-16T19:27 | PE 90127/2026: Ata 00246/2026 (vigência 2026-12-17 a 2027-12-17)
