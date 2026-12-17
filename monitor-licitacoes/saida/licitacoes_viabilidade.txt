@@ -1,4 +1,4 @@
-69 itens | 1 com prazo aberto | 64 sem margem calculada (falta preço indiano ou referência em cotacoes.csv)
+69 itens | 0 com prazo aberto | 64 sem margem calculada (falta preço indiano ou referência em cotacoes.csv)
 
 Nota | Cob. | Pregão / contratação        | Item | Medicamento                          | Fase
 -----|------|-----------------------------|------|--------------------------------------|-----
@@ -170,8 +170,8 @@ Nota | Cob. | Pregão / contratação        | Item | Medicamento               
      contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: sem prazo aberto (em julgamento (aceitação, habilitação ou diligência))
   40 |  45% | PE 90133/2026               |    9 | Sotatercepte concentração: 60, forma | Em julgamento (aceitação, habilitação ou diligência)
      contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: sem prazo aberto (em julgamento (aceitação, habilitação ou diligência))
-  40 |  45% | PE 90135/2026               |    1 | TOBRAMICINA CONCENTRAÇAO: 300, FORMA | Propostas abertas
-     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: 1 dias até o fim das propostas (2026-12-17)
+  40 |  45% | PE 90135/2026               |    1 | TOBRAMICINA CONCENTRAÇAO: 300, FORMA | Em julgamento (aceitação, habilitação ou diligência)
+     contra:  admissão de produto sem registro: sem cláusula no edital; o mesmo princípio ativo já fracassou antes; prazo: sem prazo aberto (em julgamento (aceitação, habilitação ou diligência))
   13 |  75% | 250005-441-2026             |    1 | CONCENTRADO DE FATOR DE COAGULAÇÃO F | Em julgamento (aceitação, habilitação ou diligência)
      contra:  admissão de produto sem registro: edital não indica admissão de produto sem registro; margem estimada: custo desembarcado R$ 1,18 contra mercado R$ 0,57 (margem -107%); prazo: sem prazo aberto (em julgamento (aceitação, habilitação ou diligência))
 Gravado: monitor-licitacoes/saida/licitacoes_viabilidade.csv
