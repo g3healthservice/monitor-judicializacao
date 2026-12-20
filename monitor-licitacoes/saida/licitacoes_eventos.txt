@@ -1,14 +1,1 @@
-2026-12-18T15:45 | 250005-620-2026 item 1 (Apixabana concentração: 2,5): Em andamento → Homologado
-2026-12-18T15:45 | 250005-620-2026 item 2 (Apixabana concentração: 5): Em andamento → Homologado
-2026-12-18T15:45 | 250005-620-2026 item 3 (Aripiprazol concentração: 10): Em andamento → Homologado
-2026-12-18T15:45 | 250005-620-2026 item 4 (Aripiprazol concentração: 15): Em andamento → Homologado
-2026-12-18T15:45 | 250005-620-2026 item 5 (Aripiprazol concentração: 30): Em andamento → Fracassado
-2026-12-18T15:45 | 250005-620-2026 item 6 (Aripiprazol concentração: 20, forma farm): Em andamento → Fracassado
-2026-12-18T15:45 | 250005-620-2026 item 7 (Aripiprazol concentração: 20): Em andamento → Fracassado
-2026-12-18T15:45 | 250005-620-2026 item 8 (Aripiprazol concentração: 1, forma farma): Em andamento → Fracassado
-2026-12-18T15:45 | 250005-620-2026 item 9 (Clonazepam dosagem: 2): Em andamento → Fracassado
-2026-12-18T15:45 | 250005-620-2026 item 1 (Apixabana concentração: 2,5): vencedor VIDA FARMA LTDA (R$ 0.6 por unidade)
-2026-12-18T15:45 | 250005-620-2026 item 2 (Apixabana concentração: 5): vencedor VIDA FARMA LTDA (R$ 0.668 por unidade)
-2026-12-18T15:45 | 250005-620-2026 item 3 (Aripiprazol concentração: 10): vencedor VIDA FARMA LTDA (R$ 0.35 por unidade)
-2026-12-18T15:45 | 250005-620-2026 item 4 (Aripiprazol concentração: 15): vencedor VIDA FARMA LTDA (R$ 0.48 por unidade)
-2026-12-18T15:46 | 250005-291-2026: Ata 00243/2026 (vigência 2026-12-18 a 2027-12-18)
+Nenhuma mudança detectada no período.
