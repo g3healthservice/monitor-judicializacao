@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Painel de ciberameaças</title>
+<meta name="claude:search" content="Painel de cibersegurança em português: falhas em exploração ativa, ransomware, mapas de ataque ao vivo, autoavaliação de risco, rotina de antecipação e plano de resposta a incidentes. A pessoa filtra falhas pelos fornecedores que usa e responde 14 perguntas para ver o que corrigir primeiro. Visual preto e branco com campo verde-menta. Também: cyber threat dashboard, SOC, CISA KEV.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0d0c);--ink:light-dark(#0a0a0a,#f3f5f3);--mut:light-dark(#555,#a9b0ab);--line:light-dark(#d8d8d8,#303431);--field:light-dark(#b8f5d0,#12261b);--fink:light-dark(#0a0a0a,#b8f5d0);--soft:light-dark(#f3f3f3,#181a18);--bar:light-dark(#0a0a0a,#5c8a6f);--hot:light-dark(#0a0a0a,#b8f5d0);--bad:light-dark(#b3141d,#ff8d8d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;text-wrap:balance}h2{font-size:clamp(26px,3vw,38px);text-wrap:balance}h3{font-size:19px;line-height:1.25}
+p{margin:10px 0;max-width:68ch}a{color:inherit;text-underline-offset:3px}small,.mut{color:var(--mut);font-size:14px}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px,calc((100vw - 1240px)/2))}.field{background:var(--field);color:var(--fink)}.field .mut{color:inherit;opacity:.85}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.hero>*{padding:clamp(28px,4vw,56px) max(4vw,16px)}.hero>.field{padding-left:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;flex-direction:column;gap:22px;justify-content:space-between}.hero>.plot{padding-right:max(5vw,16px,calc((100vw - 1240px)/2))}
+.big{font-size:clamp(88px,13vw,176px);font-weight:700;line-height:.85;letter-spacing:-.04em}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.trio b{display:block;font:700 28px/1.1 "Space Grotesk",sans-serif}.trio span{font-size:14px;line-height:1.35;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px,calc((100vw - 1240px)/2))}
+nav a{flex:none;padding:12px 12px 12px 0;margin-right:10px;text-decoration:none;font-weight:600;font-size:15px}nav a:hover{text-decoration:underline}
+svg{display:block;width:100%;height:320px;overflow:visible}svg text{fill:var(--mut);font:13px Inter,sans-serif}svg .v{fill:var(--ink);font-weight:600}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;font-size:14px;border-radius:4px;display:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:26px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+button,input[type=search]{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ink);border-radius:4px;min-height:44px;padding:8px 14px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:hover{text-decoration:underline}input[type=search]{flex:1 1 260px}
+:focus-visible{outline:3px solid light-dark(#0a7a45,#b8f5d0);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-size:14px;color:var(--mut);font-weight:600}th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}td b{font-weight:600}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:3px;padding:0 6px;font-size:13px;font-weight:600;white-space:nowrap}.bad{color:var(--bad)}
+.bars{display:grid;gap:14px;margin-top:16px}.bars div.t{display:flex;justify-content:space-between;gap:12px}.bars div.t b{font-family:"Space Grotesk",Inter,sans-serif}
+.bars i{display:block;height:14px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px;margin-top:5px}.field .bars i{background:var(--hot)}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:16px 0;border-top:1px solid var(--line);align-items:center}.q p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+.q div.o{display:flex}.q button{border-radius:0;margin-left:-1px;padding:8px 12px}
+.risk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:20px;align-items:start}
+.side{position:sticky;top:64px;background:var(--field);color:var(--fink);padding:24px}.side ol{padding-left:20px;margin:10px 0 0}.side li{margin:6px 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:26px}.steps ul{padding-left:18px;margin:10px 0 0}.steps li{margin:7px 0;font-size:15px}.steps section{border-top:4px solid currentColor;padding-top:14px}
+[hidden]{display:none!important}
+@media(min-width:901px){svg{height:460px}}@media(max-width:900px){.hero,.two,.risk{grid-template-columns:minmax(0,1fr)}.hero>.field,.hero>.plot{padding-inline:max(5vw,16px)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.side{position:static;order:-1}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr)}.trio b{font-size:23px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mut);font-size:14px}}
+</style></head><body>
+<header class="hero">
+ <div class="field">
+  <div><h1 id="titulo">Falhas que criminosos já estão usando</h1><p id="sub">Carregando os dados da CISA…</p></div>
+  <div class="num big" id="grande">–</div>
+  <div class="trio" id="trio"></div>
+ </div>
+ <div class="plot">
+  <h3>Novas falhas em exploração confirmada, por mês</h3>
+  <p class="mut" style="margin:4px 0 14px">Catálogo KEV da CISA, a agência de cibersegurança dos EUA, últimos 24 meses</p>
+  <svg id="graf" role="img" aria-label="Colunas: falhas adicionadas ao catálogo KEV por mês"></svg>
+  <details style="margin-top:12px"><summary>Ver os números</summary><p id="numeros" class="mut"></p></details>
+ </div>
+</header>
+<nav aria-label="Seções"><a href="#falhas">Falhas a corrigir</a><a href="#cenario">Cenário no Brasil</a><a href="#mapas">Mapas ao vivo</a><a href="#risco">Avaliar risco</a><a href="#antecipar">Antecipar</a><a href="#incidente">Se for atacado</a></nav>
+
+<main>
+<section class="band" id="falhas">
+ <h2>O que corrigir agora</h2>
+ <p>Estas falhas têm ataque real confirmado. Marque os fornecedores que sua empresa usa: a lista mostra só o que interessa e a escolha fica salva neste navegador.</p>
+ <div class="ctl" id="forn" role="group" aria-label="Fornecedores"></div>
+ <div class="ctl"><input type="search" id="busca" placeholder="Buscar produto, fornecedor ou CVE" aria-label="Buscar produto, fornecedor ou CVE"><button id="sorans" aria-pressed="false">Só as usadas em ransomware</button><button id="limpar">Limpar filtros</button></div>
+ <p id="cont" class="mut" aria-live="polite"></p>
+ <table class="stack"><thead><tr><th>Entrou em</th><th>Produto</th><th>Tipo de falha</th><th>Prazo CISA</th><th id="thx">Uso em ransomware</th></tr></thead><tbody id="kev"></tbody></table>
+ <div class="ctl"><button id="mais">Mostrar mais</button></div>
+ <p class="mut">“Prazo CISA” é a data-limite imposta aos órgãos federais dos EUA. No Brasil serve como referência de urgência. EPSS estima a chance de novos ataques nos próximos 30 dias, no mundo. Nota baixa não é motivo para adiar: estar nesta lista já significa ataque confirmado. Use o EPSS para desempatar. A lista cobre os últimos 12 meses; o catálogo completo está em <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov</a>.</p>
+</section>
+
+<section class="band field" id="cenario">
+ <h2>Uma organização brasileira sofre 72% mais ataques que a média mundial</h2>
+ <div class="two">
+  <div><h3>Ataques por semana, por organização</h3><div class="bars" id="b1"></div><p class="mut">Novembro de 2026, Check Point Research. Alta de 20% em um ano no Brasil e de 16% no mundo. No Brasil, governo é o setor mais visado, seguido de educação e de energia. <a href="https://securityleaders.com.br/brasil-chega-ao-fim-de-2026-com-media-de-4-mil-ataques-ciberneticos-semanais-por-organizacao/">Fonte</a></p></div>
+  <div><h3>Custo médio de um vazamento no Brasil</h3><div class="bars" id="b2"></div><p class="mut">IBM, Cost of a Data Breach 2026. Saúde é o setor mais caro. A amostra brasileira tem 42 empresas, então leia a diferença entre setores com cautela. <a href="https://brasil.newsroom.ibm.com/cost-of-a-data-breach-brasil-2026">Fonte</a></p></div>
+  <div><h3>O que aparece nos vazamentos</h3><div class="bars" id="b3"></div><p class="mut">Verizon DBIR 2026, mundo. As categorias se sobrepõem e não somam 100%. Pela primeira vez, explorar falhas superou usar senha roubada (13%) como porta de entrada. <a href="https://www.verizon.com/business/resources/reports/dbir/">Fonte</a></p></div>
+  <div><h3>A saúde brasileira nas últimas semanas</h3>
+   <p><b>20 de dezembro, Campinas.</b> Ransomware atingiu o servidor de um equipamento de radioterapia do Caism, o Hospital da Mulher da Unicamp. Sessões foram suspensas e remarcadas; a universidade diz não ter identificado vazamento. <a href="https://diariocampineiro.com.br/ataque-hacker-no-caism-da-unicamp-suspende-radioterapia-por-dois-dias-impactando-pacientes/">Notícia</a></p>
+   <p><b>Início de novembro, Mato Grosso.</b> A Secretaria de Estado de Saúde relatou tentativa de invasão. Em Cuiabá, sistemas da saúde municipal ficaram fora do ar e o atendimento passou a ser manual. <a href="https://www.hnt.com.br/politica/ataques-hackers-afetam-sistemas-da-saude-em-cuiaba-e-mato-grosso/584880">Notícia</a></p>
+   <p><b>A lição comum:</b> equipamento e fornecedor também são porta de entrada, e é preciso saber atender sem sistema.</p></div>
+ </div>
+ <div id="ransom" hidden style="margin-top:36px"><h3>Vítimas brasileiras anunciadas por grupos de ransomware, últimos 12 meses</h3><div class="two" style="margin-top:8px"><div><div class="bars" id="rg"></div></div><div><div class="bars" id="rs"></div></div></div><p class="mut" id="rn"></p></div>
+ <p class="mut">Os números de relatórios desta seção foram reunidos em 23/12/2026 a partir de resumos de busca e não se atualizam sozinhos. Confira a fonte antes de citá-los em documento formal.</p>
+</section>
+
+<section class="band" id="mapas">
+ <h2>Os melhores monitores do mundo, e para que serve cada um</h2>
+ <p>Mapas animados impressionam e ajudam a conscientizar, mas cada um só enxerga os clientes ou sensores do próprio fabricante. Para decidir, use os monitores com dado acionável.</p>
+ <div class="ctl" id="tipos" role="group" aria-label="Tipo de monitor"></div>
+ <table class="stack"><thead><tr><th>Monitor</th><th>O que mostra</th><th>Quando usar</th><th>Limite</th></tr></thead><tbody id="mon"></tbody></table>
+</section>
+
+<section class="band" id="risco" style="background:var(--soft)">
+ <h2>Avalie seu risco em 14 perguntas</h2>
+ <p>Responda pensando no que está funcionando hoje, não no que está planejado. O que ficar sem resposta conta como “não”. As respostas ficam só neste navegador.</p>
+ <div class="risk"><div id="qs"></div>
+ <aside class="side" aria-live="polite"><h3>Proteção por cenário</h3><div class="bars" id="cen"></div><h3 style="margin-top:26px">Faça primeiro</h3><ol id="prim"></ol><p class="mut" id="resp"></p><button id="zera" style="background:transparent;border-color:currentColor">Recomeçar</button></aside></div>
+ <p class="mut">Como é calculado: cada cenário soma os pesos (1 a 3) das medidas que o reduzem; “sim” vale o peso inteiro e “em parte”, metade. “Faça primeiro” ordena o que falta somando os pesos ao quadrado, para que medidas decisivas em algum cenário subam. Mede cobertura de medidas, não a probabilidade de ataque, e não substitui auditoria. Os pesos são critério editorial deste painel, inspirados nos CIS Controls.</p>
+</section>
+
+<section class="band" id="antecipar">
+ <h2>Antecipar é rotina, não previsão</h2>
+ <p>Quatro ritmos curtos bastam para agir antes na maioria dos casos.</p>
+ <div class="steps" id="rot"></div>
+ <h3 style="margin-top:44px">Sinais que pedem ação no mesmo dia</h3>
+ <table class="stack" style="margin-top:8px"><thead><tr><th>Sinal</th><th>O que pode ser</th><th>O que fazer</th></tr></thead><tbody id="sin"></tbody></table>
+</section>
+
+<section class="band field" id="incidente">
+ <h2>Se for atacado: não desligue, isole</h2>
+ <p>Desligar a máquina apaga evidências da memória. Tire-a da rede e siga esta ordem. Deixe uma cópia impressa.</p>
+ <div class="steps" id="inc"></div>
+ <h3 style="margin-top:44px">A quem recorrer</h3>
+ <div class="two" style="margin-top:10px">
+  <div><p><b>ANPD</b>, dados pessoais com risco ou dano relevante: comunicar em até 3 dias úteis, com complemento em até 20 dias úteis. Agentes de pequeno porte têm prazo em dobro. Resolução CD/ANPD 15/2024. <a href="https://www.gov.br/anpd/pt-br">gov.br/anpd</a></p><p><b>CERT.br</b>, qualquer rede no Brasil: cert@cert.br. <a href="https://www.cert.br/">cert.br</a></p></div>
+  <div><p><b>CTIR Gov</b>, órgãos públicos: ctir@ctir.gov.br, dias úteis das 9h às 19h. <a href="https://www.gov.br/ctir/pt-br">gov.br/ctir</a></p><p><b>Polícia Civil</b>, delegacia de crimes cibernéticos do estado: registre boletim de ocorrência.</p><p><b>No More Ransom</b>, chaves gratuitas para alguns ransomwares. <a href="https://www.nomoreransom.org/pt/index.html">nomoreransom.org</a></p></div>
+ </div>
+</section>
+</main>
+<footer class="band"><p class="mut" id="rod"></p><p class="mut">Informação geral de prevenção. Não substitui equipe de segurança, assessoria jurídica ou o encarregado de dados (DPO).</p></footer>
+<div id="tip" role="status"></div>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Number(n).toLocaleString('pt-BR'),dt=s=>s?s.slice(0,10).split('-').reverse().join('/'):'–';
+const M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],mes=s=>M[+s.slice(5)-1]+' de '+s.slice(0,4);
+const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const bars=(id,rows)=>{const m=Math.max(...rows.map(r=>r[1]));$(id).innerHTML=rows.map(([n,v,t,mx])=>`<div><div class="t"><span>${esc(n)}</span><b>${esc(t??nf(v))}</b></div><i style="width:${100*v/(mx||m)||0}%"></i></div>`).join('')};
+bars('b1',[['Brasil',4009],['Média mundial',2332]]);
+bars('b2',[['Saúde',12.55,'R$ 12,55 mi'],['Tecnologia',8.96,'R$ 8,96 mi'],['Média geral',7.44,'R$ 7,44 mi']]);
+bars('b3',[['Fator humano (erro, golpe, senha)',62,'62%',100],['Ransomware',48,'48%',100],['Fornecedor ou terceiro',48,'48%',100],['Entrada por falha explorada',31,'31%',100]]);
+
+/* Monitores */
+const MON=[
+['m','Kaspersky Cyberthreat Map','https://cybermap.kaspersky.com/','Detecções de malware, spam e varreduras no globo, com página por país','Conscientizar diretoria e equipe','Só produtos Kaspersky; pouco detalhe para agir'],
+['m','Check Point ThreatCloud','https://threatmap.checkpoint.com/','Ataques entre países e tipos de malware mais comuns','Ver setores e países mais visados','Contagem reiniciada a cada dia'],
+['m','Fortinet Threat Map','https://threatmap.fortiguard.com/','Eventos por tipo e gravidade','Tela de sala de operações','Só rede Fortinet'],
+['m','Bitdefender Threat Map','https://threatmap.bitdefender.com/','Infecções, ataques e spam no momento da detecção','Visão rápida','Só clientes Bitdefender'],
+['m','Radware Live Threat Map','https://livethreatmap.radware.com/','Ataques web, varreduras e DDoS','Perceber ondas de DDoS','Rede própria de iscas e nuvem'],
+['m','NETSCOUT Horizon','https://horizon.netscout.com/','DDoS no mundo, com volume e duração','Sites e serviços sempre no ar','Só DDoS'],
+['d','CISA KEV','https://www.cisa.gov/known-exploited-vulnerabilities-catalog','Falhas com exploração confirmada','Decidir o que corrigir primeiro. Já está neste painel','Não cobre tudo; foco em produtos usados nos EUA'],
+['d','FIRST EPSS','https://www.first.org/epss/','Chance de uma falha ser explorada nos próximos 30 dias','Priorizar o que ainda não está no KEV','É estimativa estatística'],
+['d','Ransomware.live','https://www.ransomware.live/','Vítimas anunciadas por grupos, por país e setor','Checar se um fornecedor foi citado','São alegações dos criminosos'],
+['d','SANS Internet Storm Center','https://isc.sans.edu/','Diário de analistas e portas mais varridas','Leitura diária de 5 minutos','Em inglês, técnico'],
+['d','Shadowserver','https://dashboard.shadowserver.org/','Sistemas expostos e vulneráveis por país','Assinar o alerta gratuito para a sua rede','Exige provar que a rede é sua'],
+['d','GreyNoise','https://viz.greynoise.io/','Quem está varrendo a internet','Saber se um IP suspeito é ruído ou alvo','Consultas gratuitas limitadas'],
+['d','Cloudflare Radar','https://radar.cloudflare.com/br','Tráfego, quedas e ataques, com página do Brasil','Distinguir ataque de queda de operadora','Visão da rede Cloudflare'],
+['d','Cisco Talos','https://talosintelligence.com/','Reputação de IP e domínio','Investigar remetente ou site','Sem recorte por país'],
+['d','MITRE ATT&CK','https://attack.mitre.org/','Técnicas usadas por cada grupo','Conferir se você detecta o que eles fazem','Exige equipe técnica'],
+['b','CERT.br Estatísticas','https://stats.cert.br/','Incidentes notificados no Brasil','Tendência nacional','Notificação voluntária'],
+['b','CTIR Gov','https://www.gov.br/ctir/pt-br','Alertas e recomendações do governo','Órgãos públicos e seus fornecedores','Foco na administração pública'],
+['b','Cartilha CERT.br','https://cartilha.cert.br/','Material gratuito de treinamento','Treinar a equipe','Não é monitor'],
+['v','Have I Been Pwned','https://haveibeenpwned.com/','E-mails e domínios em vazamentos','Cadastrar o domínio da empresa','Só vazamentos conhecidos'],
+['v','SecurityHeaders','https://securityheaders.com/','Configuração de segurança do seu site','Conferir cada site publicado','Só cabeçalhos HTTP']];
+const TP={t:'Todos',d:'Dado acionável',m:'Mapa ao vivo',b:'Brasil',v:'Teste você mesmo'};let tp='t';
+const mon=()=>{$('tipos').innerHTML=Object.entries(TP).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k===tp}">${v}</button>`).join('');
+$('mon').innerHTML=MON.filter(r=>tp==='t'||r[0]===tp).map(r=>`<tr><td data-l="Monitor"><a href="${r[2]}"><b>${esc(r[1])}</b></a></td><td data-l="Mostra">${esc(r[3])}</td><td data-l="Use para">${esc(r[4])}</td><td data-l="Limite">${esc(r[5])}</td></tr>`).join('')};
+$('tipos').onclick=e=>{const b=e.target.closest('button');if(b){tp=b.dataset.t;mon();$('tipos').querySelector(`[data-t=${tp}]`).focus()}};mon();
+
+/* Risco: pesos por cenário r=ransomware g=golpe por e-mail v=vazamento f=fornecedor p=parada */
+const CEN={r:'Ransomware',g:'Golpe por e-mail e Pix',v:'Vazamento de dados',f:'Ataque via fornecedor',p:'Parada da operação'};
+const Q=[
+['mfa','Todo acesso a e-mail, VPN e sistemas pede segundo fator?','Ligue no e-mail e na VPN primeiro. Prefira aplicativo ou chave física a SMS.',{r:3,g:3,v:3,f:2}],
+['bkp','Existe backup desconectado da rede, com restauração testada nos últimos 3 meses?','Três cópias, duas mídias, uma fora do alcance da rede. Backup sem teste não conta.',{r:3,p:3}],
+['patch','Falhas em exploração ativa são corrigidas em até 7 dias?','Use a lista “O que corrigir agora”. Comece por firewall, VPN e tudo que está na internet.',{r:3,v:3,f:1,p:1}],
+['inv','Há uma lista atualizada de equipamentos, sistemas e contas?','Uma planilha já serve. Inclua equipamentos médicos, câmeras e sistemas em nuvem.',{r:2,v:2,f:2,p:2}],
+['edr','Todos os computadores e servidores têm proteção que detecta e isola (EDR)?','Alguém precisa receber e tratar o alerta, inclusive à noite. Se não há equipe, contrate o serviço.',{r:3,g:1,v:2}],
+['rdp','Nenhum acesso remoto (RDP, painel de administração) está aberto à internet?','Feche a porta e exija VPN com segundo fator.',{r:3,v:2,p:1}],
+['adm','Ninguém usa conta de administrador no dia a dia?','Separe a conta administrativa e revise acessos quando alguém sai ou muda de função.',{r:2,v:2,f:1}],
+['pix','Troca de conta bancária ou pagamento urgente é confirmada por outro canal?','Ligue para um número já conhecido, nunca para o que veio na mensagem. Vale para voz: há clonagem por IA.',{g:3,f:2}],
+['treino','A equipe treina com simulação de phishing ao menos 2 vezes por ano?','Premie quem avisa. Punir quem clicou faz as pessoas esconderem o erro.',{r:2,g:3,v:1}],
+['mail','O domínio tem SPF, DKIM e DMARC em modo de bloqueio?','Impede que outros enviem e-mail em seu nome. Comece monitorando e evolua para “reject”.',{g:2}],
+['cripto','Dados sensíveis são cifrados e só os necessários são guardados?','Apague o que não precisa. Dado que não existe não vaza.',{v:3,f:1}],
+['forn','Contratos obrigam fornecedores a avisar incidentes e a usar segundo fator?','Liste os 10 fornecedores com acesso aos seus dados e revise o acesso de cada um.',{f:3,v:1}],
+['seg','A rede separa equipamentos críticos dos computadores comuns?','Equipamento antigo que não atualiza deve ficar isolado.',{r:2,p:3,f:1}],
+['plano','Existe plano de resposta escrito e ensaiado no último ano, com operação sem sistema?','Faça um ensaio de 1 hora: “hoje às 9h tudo parou, quem faz o quê?”.',{r:2,g:1,v:2,f:2,p:2}]];
+let A=ler('ciber-risco',{});const OP=[['Sim',1],['Em parte',.5],['Não',0]];
+const risco=()=>{$('qs').innerHTML=Q.map(([k,q,h])=>`<div class="q"><div><h3 id="q-${k}">${esc(q)}</h3><p>${esc(h)}</p></div><div class="o" role="group" aria-labelledby="q-${k}">${OP.map(([t,v])=>`<button id="r-${k}-${v*2}" data-q="${k}" data-v="${v}" aria-pressed="${A[k]===v}">${t}</button>`).join('')}</div></div>`).join('');
+bars('cen',Object.entries(CEN).map(([c,n])=>{let a=0,b=0;for(const[k,,,w]of Q){const p=w[c]||0;b+=p;a+=p*(A[k]||0)}const p=Math.round(100*a/b);return[n,p,p+'%',100]}).sort((a,b)=>a[1]-b[1]));
+const f=Q.map(([k,q,h,w])=>[Object.values(w).reduce((a,b)=>a+b*b,0)*(1-(A[k]||0)),h]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,5);
+$('prim').innerHTML=f.length?f.map(x=>`<li>${esc(x[1])}</li>`).join(''):'<li>Todas as medidas estão em dia. Mantenha a rotina abaixo e refaça a avaliação a cada trimestre.</li>';
+const n=Q.filter(q=>q[0] in A).length;$('resp').textContent=n?`${n} de ${Q.length} respondidas.`:'Ainda sem respostas: a ordem acima é o ponto de partida para qualquer empresa.'};
+$('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.q,v=+b.dataset.v;A[k]===v?delete A[k]:A[k]=v;gravar('ciber-risco',A);risco();$(b.id).focus()};
+$('zera').onclick=()=>{A={};gravar('ciber-risco',A);risco()};risco();
+
+const cols=(id,r)=>$(id).innerHTML=r.map(([t,l])=>`<section><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
+cols('rot',[['Todo dia, 5 minutos',['Abrir a lista de falhas com seus fornecedores marcados','Conferir se o backup da noite terminou','Olhar alertas de login fora do padrão']],
+['Toda semana, 30 minutos',['Corrigir as falhas novas e anotar as pendentes','Verificar se algum fornecedor apareceu em Ransomware.live','Remover acessos de quem saiu']],
+['Todo mês, 2 horas',['Restaurar um arquivo e um sistema a partir do backup','Revisar o que está visível na internet','Consultar seu domínio em Have I Been Pwned']],
+['Todo trimestre, meio dia',['Ensaiar um ataque com diretoria, TI e jurídico','Refazer a avaliação de risco','Revisar os 10 fornecedores com mais acesso']]]);
+$('sin').innerHTML=[['Pedidos de segundo fator que ninguém solicitou','Senha já roubada','Negar, trocar a senha e encerrar todas as sessões'],['Antivírus ou backup desativado sem motivo','Preparação de ransomware','Isolar a máquina e acionar a resposta a incidentes'],['Regra nova encaminhando e-mails para fora','Caixa invadida para golpe de pagamento','Apagar a regra, trocar a senha e avisar o financeiro'],['Envio grande de dados de madrugada','Cópia de dados antes da extorsão','Bloquear o destino e preservar os registros'],['Fornecedor anuncia incidente','Acesso dele pode ser usado contra você','Suspender integrações e trocar chaves e senhas compartilhadas'],['Falha nova no KEV em firewall ou VPN que você usa','Varredura em massa em poucos dias','Corrigir ou tirar da internet hoje e procurar sinais de invasão']].map(r=>`<tr><td data-l="Sinal"><b>${r[0]}</b></td><td data-l="Pode ser">${r[1]}</td><td data-l="Faça">${r[2]}</td></tr>`).join('');
+cols('inc',[['Primeira hora',['Isolar da rede, sem desligar nem formatar','Acionar o responsável por telefone, não pelo e-mail invadido','Proteger o backup: desconectar','Anotar hora, sintomas e telas']],
+['Primeiras 24 horas',['Trocar senhas administrativas a partir de máquina limpa','Preservar registros e uma cópia do disco','Operar no modo manual já ensaiado','Avisar jurídico, encarregado de dados e seguradora']],
+['Até 3 dias úteis',['Avaliar se houve dado pessoal com risco relevante','Se houve, comunicar a ANPD e os titulares','Notificar CERT.br ou CTIR Gov','Registrar boletim de ocorrência']],
+['Depois',['Restaurar só após fechar a porta de entrada','Não contar com o pagamento do resgate: ele não garante a devolução','Complementar a comunicação à ANPD em até 20 dias úteis','Escrever o que mudou e ensaiar de novo']]]);
+
+/* Dados coletados */
+const CW={78:'Execução de comandos',77:'Execução de comandos',94:'Execução de código',95:'Execução de código',22:'Acesso indevido a arquivos',23:'Acesso indevido a arquivos',502:'Execução de código',89:'Invasão do banco de dados (SQL)',918:'Uso do servidor como ponte (SSRF)',287:'Login burlado',288:'Login burlado',306:'Função sem login',290:'Login burlado',787:'Falha de memória',416:'Falha de memória',119:'Falha de memória',120:'Falha de memória',121:'Falha de memória',122:'Falha de memória',125:'Falha de memória',190:'Falha de memória',843:'Falha de memória',20:'Validação de entrada',434:'Envio de arquivo malicioso',79:'Script malicioso na página (XSS)',863:'Permissão burlada',862:'Permissão burlada',284:'Permissão burlada',269:'Ganho de privilégio',648:'Ganho de privilégio',693:'Proteção burlada',347:'Assinatura não conferida',200:'Exposição de dados',506:'Código malicioso embutido',798:'Senha fixa no produto'};
+const tipo=c=>CW[c.replace('CWE-','')]||'Outra';
+const inicio=D=>{
+const K=D.kev,ms=K.meses,[ma,na]=ms.at(-1),ant=ms.slice(0,-1),rec=Math.max(...ant.map(m=>m[1])),nm=M[+ma.slice(5)-1],Nm=nm[0].toUpperCase()+nm.slice(1);
+const hoje=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,H=iso(hoje),atras=n=>iso(new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()-n));
+$('titulo').textContent=na>rec?`${Nm} já é o mês com mais falhas novas sob ataque em dois anos`:'Falhas que criminosos já estão usando';
+$('sub').textContent=`Falhas que entraram em ${mes(ma)} na lista oficial de exploração confirmada, até ${dt(K.publicado||K.coletado)}.`;$('grande').textContent=nf(na);
+const t30=K.itens.filter(i=>i.data>=atras(30)),med=[...K.itens.slice(0,50)].map(i=>(new Date(i.prazo)-new Date(i.data))/864e5).filter(x=>x>=0).sort((a,b)=>a-b);
+$('trio').innerHTML=[[nf(K.total),'falhas no catálogo desde 2021'],[Math.round(100*K.total_ransom/K.total)+'%','delas usadas em ransomware'],[med[med.length>>1]+' dias','prazo mediano para corrigir, nas 50 mais novas']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+$('numeros').textContent=ms.map(m=>`${mes(m[0])}: ${m[1]}`).join(' · ');
+const svg=$('graf'),draw=()=>{const W=svg.clientWidth,Hh=svg.clientHeight,b=26,t=22,l=30,mx=Math.ceil(Math.max(...ms.map(m=>m[1]))/20)*20,y=v=>t+(Hh-b-t)*(1-v/mx),s=(W-l)/ms.length,w=Math.min(24,s-2);let o='';
+for(let v=0;v<=mx;v+=20)o+=`<line x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ms.forEach(([m,v],i)=>{const x=l+i*s+(s-w)/2,Y=y(v),h=y(0)-Y,r=Math.min(4,h,w/2),u=i===ms.length-1;
+if(v)o+=`<path d="M${x},${y(0)}v${-(h-r)}q0,${-r} ${r},${-r}h${w-2*r}q${r},0 ${r},${r}v${h-r}z" fill="${u?'var(--hot)':'var(--bar)'}" opacity="${u?1:.42}"/>`;
+if(u||v===rec&&ant.findIndex(a=>a[1]===rec)===i&&(i<ms.length-2||s>20))o+=`<text class="v" x="${x+w/2}" y="${Y-6}" text-anchor="middle">${v}</text>`;
+if(i%(W<460?6:3)===0)o+=`<text x="${x+w/2}" y="${Hh-6}" text-anchor="middle">${M[+m.slice(5)-1].slice(0,3)}/${m.slice(2,4)}</text>`;
+o+=`<rect x="${l+i*s}" y="${t}" width="${s}" height="${Hh-b-t}" fill="transparent" data-i="${i}"/>`});svg.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+svg.onpointermove=e=>{const i=e.target.dataset?.i,p=$('tip');if(i==null){p.style.display='none';return}p.textContent=`${mes(ms[i][0])}: ${ms[i][1]} falhas${+i===ms.length-1?' (mês em curso)':''}`;p.style.display='block';p.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-p.offsetWidth-8))+'px';p.style.top=e.clientY-42+'px'};svg.onpointerleave=()=>$('tip').style.display='none';
+
+const E=D.epss?.notas;if(E)$('thx').textContent='Chance em 30 dias (EPSS)';
+const cf={};K.itens.forEach(i=>cf[i.forn]=(cf[i.forn]||0)+1);let sel=ler('ciber-forn',[]).filter(f=>typeof f==='string');
+const top=[...new Set([...Object.entries(cf).sort((a,b)=>b[1]-a[1]).slice(0,16).map(x=>x[0]),...sel])];let sr=false,lim=12;
+const lista=()=>{$('forn').innerHTML=top.map((f,i)=>`<button id="f${i}" data-f="${esc(f)}" aria-pressed="${sel.includes(f)}">${esc(f)} <small style="color:inherit">${cf[f]||0}</small></button>`).join('');
+const b=$('busca').value.trim().toLowerCase(),r=K.itens.filter(i=>(!sel.length||sel.includes(i.forn))&&(!sr||i.ransom)&&(!b||(i.cve+i.forn+' '+i.prod+i.nome).toLowerCase().includes(b)));
+const n7=r.filter(i=>i.data>=atras(7)).length;$('cont').textContent=`${nf(r.length)} ${r.length===1?'falha':'falhas'} em 12 meses, ${n7} nos últimos 7 dias.`;
+$('sorans').setAttribute('aria-pressed',sr);$('mais').hidden=r.length<=lim;
+$('kev').innerHTML=r.slice(0,lim).map(i=>{const v=i.prazo&&i.prazo<H,R=i.ransom?'<span class="tag bad">Ransomware</span>':'';return`<tr><td data-l="Entrou em">${dt(i.data)}</td><td data-l="Produto"><b>${esc(i.prod.toLowerCase().startsWith(i.forn.toLowerCase())?i.prod:i.forn+' '+i.prod)}</b><br><a href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(i.cve)}"><small>${esc(i.cve)}</small></a></td><td data-l="Tipo">${esc(tipo(i.cwe))}</td><td data-l="Prazo CISA">${dt(i.prazo)}${v?' <span class="bad">vencido</span>':''}</td><td data-l="${E?'EPSS':'Ransomware'}">${E?(E[i.cve]!=null?(100*E[i.cve]).toLocaleString('pt-BR',{maximumFractionDigits:1})+'% ':'sem nota ')+R:R||'Não confirmado'}</td></tr>`}).join('')||'<tr><td colspan="5">Nenhuma falha com esses filtros em 12 meses. Isso não garante que o produto esteja seguro: mantenha as atualizações em dia.</td></tr>'};
+$('forn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;sel=sel.includes(f)?sel.filter(x=>x!==f):[...sel,f];gravar('ciber-forn',sel);lim=12;lista();$(b.id).focus()};
+$('busca').oninput=()=>{lim=12;lista()};$('sorans').onclick=()=>{sr=!sr;lim=12;lista()};$('mais').onclick=()=>{lim+=24;lista()};$('limpar').onclick=()=>{sel=[];sr=false;lim=12;$('busca').value='';gravar('ciber-forn',sel);lista()};lista();
+
+const R=D.ransom;if(R){$('ransom').hidden=false;bars('rg',R.grupos.slice(0,6));const ST={'Professional Services':'Serviços profissionais',Manufacturing:'Indústria',Technology:'Tecnologia',Healthcare:'Saúde','Retail & E-Commerce':'Varejo','Government & Defense':'Governo','Agriculture and Food Production':'Agro e alimentos',Transportation:'Transporte',Education:'Educação','Energy & Utilities':'Energia e saneamento','Financial Services':'Finanças',Hospitality:'Turismo e hotelaria',Other:'Outros'};bars('rs',R.setores.slice(0,6).map(s=>[ST[s[0]]||s[0],s[1]]));const pm=R.meses.reduce((a,b)=>b[1]>=a[1]?b:a);$('rn').innerHTML=`Pico em ${mes(pm[0])}, com ${pm[1]}. ${nf(R.total12m)} vítimas anunciadas, ${nf(R.saude12m)} delas em saúde. À esquerda, por grupo criminoso; à direita, por setor. São alegações dos criminosos, reunidas por <a href="https://www.ransomware.live/">Ransomware.live</a>.`}
+const h=s=>new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),L={kev:'CISA KEV',epss:'FIRST EPSS',ransom:'Ransomware.live'},ok=Object.keys(L).filter(k=>D[k]),no=Object.keys(L).filter(k=>!D[k]);
+$('rod').textContent='Dados coletados: '+ok.map(k=>`${L[k]} em ${h(D[k].coletado)}`).join('; ')+'.'+(no.length?` Ainda sem coleta: ${no.map(k=>L[k]).join(', ')}.`:'')};
+fetch('dados.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(inicio).catch(e=>{console.error(e);$('sub').textContent='Não foi possível carregar os dados da CISA agora. Recarregue a página. O restante do painel funciona normalmente.'});
+}</script></body></html>

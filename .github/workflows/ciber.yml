@@ -1,0 +1,36 @@
+name: Painel de ciberseguranca
+
+# Coleta fontes publicas (CISA KEV, FIRST EPSS, ransomware.live) e
+# republica os dados do painel em docs/ciber/. Nao usa chaves nem o monitor.db.
+on:
+  schedule:
+    - cron: "43 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: painel-ciber
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Coletar
+        run: python ciber/coletar.py
+      - name: Commit e push dos dados
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/ciber/dados.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Ciber: atualizacao automatica $(date -u '+%Y-%m-%d %H:%M UTC')"
+          # Os outros monitores tambem gravam na mesma branch.
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
