@@ -42,3 +42,29 @@ def test_fonte_fora_do_ar_mantem_dado_anterior(monkeypatch):
     antes = {"kev": {"itens": [], "coletado": "2026-01-01T00:00Z"}}
     saida, falhas = c.montar(antes, AGORA)
     assert saida == antes and falhas == ["kev", "epss", "ransom"]
+
+
+def _vitima(url, quando):
+    return {"url": url, "victim": "Hospital Tal", "domain": "https://www.Hospital.com.br/x", "country": "BR",
+            "group": "g", "activity": "Healthcare", "discovered": quando}
+
+
+def test_evento_guarda_so_o_hash_do_dominio():
+    e = c.evento(_vitima("u1", "2026-01-14T10:00:00+00:00"))
+    assert e["d"] == c.marca("hospital.com.br")
+    assert "ospital" not in str(e)
+
+
+def test_eventos_acumulam_sem_duplicar_e_descartam_antigos(monkeypatch):
+    velho = c.evento(_vitima("u0", "2025-11-01T00:00:00"))
+    um = c.evento(_vitima("u1", "2026-01-14T10:00:00"))
+    monkeypatch.setattr(c, "baixar", lambda u: [_vitima("u1", "2026-01-14T10:00:00"), _vitima("u2", "2026-01-15T00:00:00")])
+    itens = c.coletar_eventos([velho, um], AGORA)["itens"]
+    assert [e["t"] for e in itens] == ["2026-01-15T00:00", "2026-01-14T10:00"]
+
+
+def test_imprensa_recusa_link_que_nao_e_web(monkeypatch):
+    monkeypatch.setattr(c, "baixar", lambda u: [
+        {"title": "a", "url": "javascript:x", "date": "2026-01-01"},
+        {"title": "b", "url": "https://x", "date": "2026-01-01"}])
+    assert [i["n"] for i in c.coletar_imprensa()["itens"]] == ["b"]

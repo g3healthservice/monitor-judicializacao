@@ -1,36 +1,49 @@
-name: Painel de ciberseguranca
+name: Central de ciberameacas
 
-# Coleta fontes publicas (CISA KEV, FIRST EPSS, ransomware.live) e
-# republica os dados do painel em docs/ciber/. Nao usa chaves nem o monitor.db.
+# Coleta a cada 10 minutos e publica os dados na branch "ciber-dados", sempre
+# com um unico commit: a main nao recebe commits nem cresce por causa disso.
+# O painel (docs/ciber) le os dados dessa branch. Nao usa chaves nem o monitor.db.
 on:
   schedule:
-    - cron: "43 */6 * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
 concurrency:
-  group: painel-ciber
+  group: central-ciber
   cancel-in-progress: false
 
 jobs:
   coletar:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - name: Coletar
-        run: python ciber/coletar.py
-      - name: Commit e push dos dados
+          sparse-checkout: |
+            ciber
+            docs/ciber
+          sparse-checkout-cone-mode: true
+          filter: blob:none
+      - name: Coletar e publicar
         run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/ciber/dados.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Ciber: atualizacao automatica $(date -u '+%Y-%m-%d %H:%M UTC')"
-          # Os outros monitores tambem gravam na mesma branch.
-          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
-          exit 1
+          mkdir -p "$RUNNER_TEMP/dados"
+          # Continua a partir da ultima coleta; na primeira vez, dos arquivos do repositorio.
+          if git fetch --depth 1 origin ciber-dados; then
+            for f in dados.json vivo.json; do git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/dados/$f"; done
+          else
+            cp docs/ciber/dados.json docs/ciber/vivo.json "$RUNNER_TEMP/dados/"
+          fi
+          falha=0; python3 ciber/coletar.py --dir "$RUNNER_TEMP/dados" || falha=1
+          origem="$(git remote get-url origin)"
+          auth="$(git config --get http.https://github.com/.extraheader)"
+          cd "$RUNNER_TEMP/dados"
+          git init -q -b ciber-dados
+          git add dados.json vivo.json
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Dados de $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git -c http.https://github.com/.extraheader="$auth" push -qf "$origem" ciber-dados
+          exit $falha

@@ -1,13 +1,16 @@
-"""Coleta de fontes publicas de ameacas ciberneticas para docs/ciber/dados.json.
+"""Coleta de fontes publicas de ameacas ciberneticas para docs/ciber/.
+
+Grava dados.json (catalogos e agregados) e vivo.json (eventos dos ultimos 30 dias).
 
 Somente biblioteca padrao. Cada fonte e independente: se uma falhar, o dado da
 coleta anterior e mantido com a data original, e o painel mostra essa data.
 
-Uso: python ciber/coletar.py [--saida docs/ciber/dados.json]
+Uso: python ciber/coletar.py [--dir docs/ciber]
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -23,7 +26,10 @@ KEV_URLS = (
 )
 EPSS_URL = "https://api.first.org/data/v1/epss?cve="
 RANSOM_URL = "https://api.ransomware.live/v2/countryvictims/BR"
+RANSOM_API = "https://api.ransomware.live/v2"
 JANELA_DIAS = 365
+NVD_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+VIVO_DIAS = 30
 
 
 def baixar(url: str, tentativas: int = 3):
@@ -129,6 +135,94 @@ def coletar_ransom(agora: datetime) -> dict:
     return resumir_ransom(d if isinstance(d, list) else d.get("victims", []), agora)
 
 
+def marca(texto: str, n: int = 16) -> str:
+    return hashlib.sha256(texto.encode()).hexdigest()[:n]
+
+
+def dominio(v: str) -> str:
+    """'https://www.Empresa.com.br/x' -> 'empresa.com.br' (mesma regra em index.html)."""
+    v = str(v or "").strip().lower().split("://")[-1].split("/")[0].split(":")[0]
+    v = v[4:] if v.startswith("www.") else v
+    return v if "." in v else ""
+
+
+def evento(v: dict) -> dict:
+    """Evento sem o nome da vitima. O dominio vira hash so para a pessoa poder
+    conferir, no proprio navegador, se um fornecedor dela foi citado."""
+    dom = dominio(v.get("domain") or v.get("website"))
+    limpo = lambda c: "" if v.get(c) in (None, "None", "Not Found") else str(v[c]).strip()
+    return {
+        "i": marca(str(v.get("url") or v.get("victim")), 10),
+        "t": str(v.get("discovered") or v["attackdate"])[:16],
+        "p": limpo("country").upper()[:2],
+        "g": limpo("group"),
+        "s": limpo("activity"),
+        "d": marca(dom) if dom else "",
+    }
+
+
+def coletar_eventos(anteriores: list[dict], agora: datetime) -> dict:
+    if anteriores:
+        brutos = baixar(f"{RANSOM_API}/recentvictims")
+    else:  # primeira carga: mes atual e anterior completos
+        brutos = [v for m in meses_ate(agora, 2) for v in baixar(f"{RANSOM_API}/victims/{m.replace('-', '/')}")]
+    corte = (agora - timedelta(days=VIVO_DIAS)).strftime("%Y-%m-%dT%H:%M")
+    todos = {e["i"]: e for e in anteriores}
+    for v in brutos:
+        e = evento(v)
+        todos.setdefault(e["i"], e)
+    itens = sorted((e for e in todos.values() if e["t"] >= corte), key=lambda e: e["t"], reverse=True)
+    if not itens:
+        raise ValueError("nenhum evento na janela")
+    return {"itens": itens}
+
+
+def coletar_imprensa() -> dict:
+    itens = [
+        {"t": a["date"], "v": a.get("added", ""), "p": str(a.get("country") or "").upper()[:2],
+         "n": str(a["title"]).strip()[:200], "u": a["url"]}
+        for a in baixar(f"{RANSOM_API}/recentcyberattacks")
+        if str(a.get("url", "")).startswith(("https://", "http://")) and a.get("title")
+    ]
+    if not itens:
+        raise ValueError("sem noticias")
+    itens.sort(key=lambda a: (a["t"], a["v"]), reverse=True)
+    return {"itens": itens[:60]}
+
+
+def nota_cvss(cve: dict) -> float:
+    notas = [m["cvssData"]["baseScore"] for k, ms in cve.get("metrics", {}).items()
+             if k.startswith(("cvssMetricV3", "cvssMetricV4")) for m in ms]
+    return max(notas, default=0)
+
+
+def coletar_nvd(agora: datetime) -> dict:
+    f = "%Y-%m-%dT%H:%M:%S.000"
+    d = baixar(f"{NVD_URL}?pubStartDate={(agora - timedelta(days=2)).strftime(f)}"
+               f"&pubEndDate={agora.strftime(f)}&resultsPerPage=2000")
+    itens = [
+        {"c": v["cve"]["id"], "t": v["cve"]["published"][:16], "n": nota_cvss(v["cve"]),
+         "x": next((x["value"] for x in v["cve"]["descriptions"] if x["lang"] == "en"), "")[:260]}
+        for v in d["vulnerabilities"] if v["cve"].get("vulnStatus") != "Rejected"
+    ]
+    itens = sorted((i for i in itens if i["n"] >= 7), key=lambda i: i["t"], reverse=True)
+    return {"itens": itens, "total": d["totalResults"]}
+
+
+def montar_vivo(anterior: dict, agora: datetime) -> dict:
+    """Mesma regra de montar(): fonte que falha mantem o dado e a data anteriores."""
+    carimbo, saida = agora.strftime("%Y-%m-%dT%H:%MZ"), dict(anterior)
+    antes = anterior.get("ransom", {}).get("itens", [])
+    for nome, fn in (("ransom", lambda: coletar_eventos(antes, agora)), ("imprensa", coletar_imprensa),
+                     ("nvd", lambda: coletar_nvd(agora))):
+        try:
+            saida[nome] = {**fn(), "coletado": carimbo}
+            print(f"ok      vivo/{nome}")
+        except Exception as e:
+            print(f"FALHOU  vivo/{nome}: {e}", file=sys.stderr)
+    return saida
+
+
 def montar(anterior: dict, agora: datetime) -> tuple[dict, list[str]]:
     carimbo = agora.strftime("%Y-%m-%dT%H:%MZ")
     saida, falhas = dict(anterior), []
@@ -148,17 +242,26 @@ def montar(anterior: dict, agora: datetime) -> tuple[dict, list[str]]:
     return saida, falhas
 
 
+def ler(p: Path) -> dict:
+    return json.loads(p.read_text("utf-8")) if p.exists() else {}
+
+
+def gravar(p: Path, d: dict) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), "utf-8")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--saida", default="docs/ciber/dados.json")
-    alvo = Path(ap.parse_args().saida)
-    anterior = json.loads(alvo.read_text("utf-8")) if alvo.exists() else {}
-    saida, falhas = montar(anterior, datetime.now(timezone.utc))
+    ap.add_argument("--dir", default="docs/ciber")
+    pasta = Path(ap.parse_args().dir)
+    agora = datetime.now(timezone.utc)
+    gravar(pasta / "vivo.json", montar_vivo(ler(pasta / "vivo.json"), agora))
+    saida, falhas = montar(ler(pasta / "dados.json"), agora)
     if "kev" not in saida:
-        print("Sem a fonte principal (CISA KEV); nada gravado.", file=sys.stderr)
+        print("Sem a fonte principal (CISA KEV); dados.json nao gravado.", file=sys.stderr)
         return 1
-    alvo.parent.mkdir(parents=True, exist_ok=True)
-    alvo.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    gravar(pasta / "dados.json", saida)
     # KEV e a fonte principal: falha nela deixa a execucao vermelha no Actions.
     return 1 if "kev" in falhas else 0
 
