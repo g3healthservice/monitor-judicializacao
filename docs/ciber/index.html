@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Central de ciberameaças</title>
+<meta name="claude:search" content="Central de monitoramento de ameaças cibernéticas em português, com modos: meu painel, mapa mundial de ransomware, fluxo de eventos, falhas novas, meus alvos, plantão em tela cheia e guia. A pessoa cadastra fornecedores, domínios, setores e países e recebe alertas do que a afeta. Visual escuro de sala de controle com verde-menta. Também: SOC, cyber threat map, NOC wall.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b120f;--pan:#13201a;--ink:#eef5f0;--mut:#a3b5ab;--line:#294036;--mint:#b8f5d0;--bad:#ff8375;--warn:#ffd97a;--land:#1f3229}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.12}h1{font-size:22px}h2{font-size:clamp(24px,2.6vw,34px)}h3{font-size:18px}
+p{margin:8px 0;max-width:72ch}a{color:var(--mint);text-underline-offset:3px}.mut{color:var(--mut);font-size:14px}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px max(2.5vw,16px);border-bottom:1px solid var(--line)}
+#clock{font:600 22px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;margin-left:auto}
+.pill{display:inline-flex;gap:8px;align-items:center;font-weight:600;border-radius:4px;padding:5px 12px;background:var(--mint);color:#07110c}.pill.n2{background:var(--bad)}.pill.n1{background:var(--warn)}
+button,input,select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 14px}select option{background:var(--pan)}
+button{cursor:pointer}button:hover{border-color:var(--mint)}[aria-pressed=true],[aria-selected=true]{background:var(--mint)!important;color:#07110c;border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(2.5vw,16px);position:sticky;top:0;background:var(--bg);z-index:6;border-bottom:1px solid var(--line)}nav button{flex:none}
+#fontes{display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(2.5vw,16px);font-size:14px;color:var(--mut)}#fontes b{color:var(--ink);font-weight:600}
+#fontes i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mint);margin-right:7px}#fontes i.w{background:var(--warn)}#fontes i.o{background:none;border:2px solid var(--mut)}
+main{padding:14px max(2.5vw,16px) 48px}main>section{display:grid;gap:18px}[hidden]{display:none!important}
+.pan{background:var(--pan);border-radius:6px;padding:18px}.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.gm{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.st .num{font-size:clamp(34px,4.4vw,60px);font-weight:700;color:var(--mint)}.st span{display:block;font-size:14px;color:var(--mut);line-height:1.35}
+.nivel{font-size:clamp(40px,6vw,84px)!important;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+ul.ev{list-style:none;margin:0;padding:0}.ev li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:4px 14px;padding:11px 0;border-top:1px solid var(--line);align-items:start}.ev time{color:var(--mut);font-size:14px;padding-top:1px}.ev b{font-weight:600;overflow-wrap:anywhere}.ev p{margin:2px 0 0;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.ev li.novo{animation:n 6s}@keyframes n{from{background:#2c5a42}}
+.tag{font-size:13px;font-weight:600;border:1px solid;border-radius:3px;padding:0 6px;white-space:nowrap;margin-right:6px}.t2{color:var(--bad)}.t1{color:var(--warn)}.t0{color:var(--mut)}
+#mapa svg{width:100%;height:auto;display:block}.land{fill:var(--land);stroke:var(--bg);stroke-width:.6}.land.br{fill:#35614b}.bub{fill:var(--bad);fill-opacity:.42;stroke:var(--bad);cursor:pointer}.bub.on,.bub:hover{fill-opacity:.85}.lb{fill:var(--ink);font:600 12px Inter,sans-serif;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.pulse{fill:none;stroke:var(--mint);stroke-width:2;animation:p 2.4s ease-out forwards}.pulse.live{stroke:var(--warn);stroke-width:4}@keyframes p{from{r:3;opacity:1}to{r:44;opacity:0}}
+.dias{display:flex;align-items:flex-end;gap:2px;height:130px;margin-top:14px}.dias i{flex:1;background:var(--mint);border-radius:3px 3px 0 0;min-height:2px;opacity:.6}.dias i:hover,.dias i:last-child{opacity:1}
+.hb div{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:15px}.hb i{display:block;height:9px;background:var(--mint);border-radius:0 3px 3px 0;min-width:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips button{padding:6px 12px}.add{display:flex;gap:8px}.add input{flex:1}
+.dom{border-top:1px solid var(--line);padding:12px 0}.dom ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+iframe{width:100%;height:80vh;border:0;border-radius:6px;background:#fff}
+#aviso{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--bad);color:#1a0503;padding:14px 18px;border-radius:6px;font-weight:600;max-width:min(420px,calc(100vw - 32px));cursor:pointer}
+#aviso.n1{background:var(--warn)}#aviso.n0{background:var(--mint)}
+body.tv{overflow:hidden;font-size:19px}body.tv nav,body.tv .so,body.tv .ferr{display:none}body.tv #sair{display:inline-block}#sair{display:none}body.tv main{height:calc(100vh - 118px);overflow:hidden}body.tv #clock{font-size:44px}body.tv #mapa svg{max-height:calc(100vh - 190px)}#barra{height:3px;background:var(--mint);width:0}
+@media(max-width:900px){.g2{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ev li{grid-template-columns:minmax(0,1fr) auto}.ev time{grid-column:1/-1}.lb{font-size:22px}.bub{stroke-width:2}#clock{font-size:18px}h1{font-size:19px;width:100%}.pill{order:1}#clock{order:2}.ferr{order:3;width:100%}.ferr button{padding:6px 10px;font-size:14px}#mapa .row div,#fluxo .row div{margin-left:0!important}}
+@media(prefers-reduced-motion:reduce){.pulse,.ev li.novo{animation:none}.pulse{opacity:0}}
+</style></head><body>
+<header><h1>Central de ciberameaças</h1><span class="pill" id="pn" role="status">Carregando</span>
+<div class="row ferr"><button id="som" aria-pressed="false">Som</button><button id="noti" aria-pressed="false">Notificações</button><button id="tv">Modo plantão</button></div><button id="sair">Sair do plantão</button><time id="clock"></time></header>
+<div id="barra"></div>
+<nav role="tablist" aria-label="Modos de acompanhamento" id="nav"></nav>
+<div id="fontes" aria-label="Estado das fontes"></div>
+<main>
+<section id="painel" role="tabpanel">
+ <div class="g2"><div class="pan"><p class="mut" style="margin:0">Nível de atenção para a sua lista</p><div class="num nivel" id="nv">–</div><p id="nvt"></p></div>
+ <div class="pan"><h3>Anúncios de ransomware por dia, no mundo</h3><div class="dias" id="dias"></div><p class="mut" id="diast"></p></div></div>
+ <div class="pan st" id="st"></div>
+ <div class="pan"><div class="row"><h2>Pede a sua ação</h2><button class="so" id="todos" style="margin-left:auto">Marcar tudo como ciente</button></div><p class="mut">O nível cai quando você marca os itens como cientes. Os critérios estão em “Meus alvos”.</p><ul class="ev" id="acao"></ul></div>
+</section>
+<section id="mapa" role="tabpanel" hidden>
+ <div class="row"><h2 id="mt">Mapa</h2><div class="row so" style="margin-left:auto"><select id="mj" aria-label="Período"><option value="1">24 horas</option><option value="7" selected>7 dias</option><option value="30">30 dias</option></select><select id="ms" aria-label="Setor"></select></div></div>
+ <div class="g2 gm"><div><svg viewBox="0 0 1000 500" id="svg" role="img" aria-label="Mapa-múndi com vítimas anunciadas por país"></svg><p class="mut" id="mr" style="min-height:22px"></p><p class="mut so">Cada bolha é o total de vítimas anunciadas por grupos de ransomware no país, e não a origem do ataque. São alegações dos criminosos. Os pulsos reprisam as mais recentes; em amarelo grosso, uma que acabou de chegar.</p></div>
+ <div class="pan"><h3 id="pt">Países mais atingidos</h3><div class="hb" id="ps"></div><button id="pl" class="so" style="margin-top:14px" hidden>Ver todos os países</button></div></div>
+</section>
+<section id="fluxo" role="tabpanel" hidden>
+ <div class="row"><h2>Fluxo de eventos</h2><div class="row so" style="margin-left:auto"><button id="fm" aria-pressed="false">Só o que me afeta</button><select id="ft" aria-label="Tipo de evento"><option value="">Todos os tipos</option><option value="r">Ransomware</option><option value="k">Exploração confirmada</option><option value="n">Falha nova</option><option value="i">Imprensa</option></select><select id="fp" aria-label="País"></select></div></div>
+ <div class="pan"><ul class="ev" id="fl"></ul><button id="fx" class="so">Mostrar mais</button></div>
+</section>
+<section id="falhas" role="tabpanel" hidden>
+ <div class="row"><h2 id="vt">Falhas publicadas nas últimas 48 horas</h2></div>
+ <div class="row so"><input type="search" id="vb" placeholder="Buscar produto ou CVE" aria-label="Buscar produto ou CVE" style="flex:1 1 220px"><button id="vm" aria-pressed="false">Só meus fornecedores</button><button id="vc" aria-pressed="true">Só críticas (9 ou mais)</button></div>
+ <div class="pan"><ul class="ev" id="vl"></ul><button id="vx" class="so">Mostrar mais</button></div>
+ <p class="mut">Descrições em inglês, como publicadas no NVD, a base oficial dos EUA. Nota CVSS de 0 a 10 mede gravidade, não ataque em curso. Muitas ainda não foram analisadas.</p>
+</section>
+<section id="alvos" role="tabpanel" hidden>
+ <div><h2>O que é seu e deve ser vigiado</h2><p>A lista fica só neste navegador e não é enviada à G3 nem a ninguém, com uma exceção: verificar um domínio consulta o DNS público do Google.</p></div>
+ <div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))" id="wl"></div>
+ <div class="pan"><h3>Como o nível é decidido</h3><p><b class="t2">Crítico:</b> fornecedor seu citado por grupo de ransomware nos últimos 30 dias; falha em exploração confirmada em produto de fornecedor seu nos últimos 7 dias; ou mudança inesperada no e-mail ou nos servidores DNS de um domínio seu.</p><p><b class="t1">Atenção:</b> vítima do seu setor no seu país em 7 dias; falha nova com nota 9 ou mais que cita um fornecedor seu; ou domínio seu sem proteção contra falsificação de e-mail.</p><p class="mut">Nível normal quer dizer “nada nas fontes públicas monitoradas”. A central não enxerga dentro da sua rede: para isso são necessários antivírus gerenciado (EDR) e registros próprios.</p></div>
+</section>
+<section id="guia" role="tabpanel" hidden></section>
+</main>
+<div id="aviso" role="alert" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),nf=n=>Number(n).toLocaleString('pt-BR');
+const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const VIVO=/github\.io$|^localhost$/.test(location.hostname),RAW='https://raw.githubusercontent.com/g3healthservice/monitor-judicializacao/ciber-dados/';
+const ST={'Professional Services':'Serviços profissionais',Manufacturing:'Indústria',Technology:'Tecnologia',Healthcare:'Saúde','Retail & E-Commerce':'Varejo','Government & Defense':'Governo','Agriculture and Food Production':'Agro e alimentos',Transportation:'Transporte',Education:'Educação','Energy & Utilities':'Energia e saneamento','Financial Services':'Finanças',Hospitality:'Turismo e hotelaria',Other:'Outros','':'Setor não informado'},sn=s=>ST[s]||s;
+const DIA=864e5,ms=t=>Date.parse(t.length>10?t.slice(0,16)+'Z':t+'T12:00Z'),ha=t=>{const m=Math.max(0,Math.round((Date.now()-ms(t))/6e4));return m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} d`};
+/* Lista da pessoa */
+const W=Object.assign({forn:['Microsoft','Google','Apple'],dom:[],sup:[],set:['Healthcare'],pais:['BR']},ler('central-alvos',{}));let ciente=new Set(ler('central-ciente',[]));
+let D={},V={},MP=[],PN={},EV=[],hs={},dns={},novos=new Set,vistos=null,estado={},aba='painel',pf='',nv=0,quieto=false;
+const norm=v=>{v=v.trim().toLowerCase().split('://').pop().split('/')[0].split(':')[0].replace(/^www\./,'');return/^[a-z0-9.-]+\.[a-z]{2,}$/.test(v)?v:''};
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,16);
+const cita=x=>W.forn.find(f=>new RegExp('(^|[^a-z0-9])'+f.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)').test(x.toLowerCase()));
+const pn=c=>PN[c]||c||'País não informado';
+/* Monta eventos únicos com gravidade s: 2 crítico, 1 atenção, 0 informativo; m = me afeta */
+const montar=()=>{const a=[],ag=Date.now();
+for(const e of V.ransom?.itens||[]){const f=e.d&&hs[e.d],p=W.pais.includes(e.p),z=W.set.includes(e.s),d=ag-ms(e.t);a.push({id:'r'+e.i,k:'r',t:e.t,p:e.p,z:e.s,s:f?2:p&&z&&d<7*DIA?1:0,m:!!(f||p),h:f?`Fornecedor seu citado: ${f}`:`Vítima em ${pn(e.p)}, ${sn(e.s).toLowerCase()}`,x:`Anunciada pelo grupo ${e.g||'não identificado'}. Alegação dos criminosos.`+(f?' Fale com o fornecedor, suspenda integrações e troque chaves compartilhadas.':''),u:f?'https://www.ransomware.live/':''})}
+for(const i of D.kev?.itens||[]){const d=ag-ms(i.data);if(d>30*DIA)continue;const f=W.forn.some(f=>f.toLowerCase()===i.forn.toLowerCase());a.push({id:'k'+i.cve,k:'k',t:i.data,s:f&&d<7.5*DIA?2:0,m:f,h:`${i.prod.toLowerCase().startsWith(i.forn.toLowerCase())?'':i.forn+' '}${i.prod}: falha em exploração`,x:`${i.cve}. Atualize já.${i.ransom?' Usada em ransomware.':''}`,u:'https://nvd.nist.gov/vuln/detail/'+encodeURIComponent(i.cve)})}
+for(const c of V.nvd?.itens||[]){const f=cita(c.x);a.push({id:'n'+c.c,k:'n',t:c.t,n:c.n,s:f&&c.n>=9?1:0,m:!!f,h:`${c.c}, nota ${c.n.toLocaleString('pt-BR')}${f?', cita '+f:''}`,x:c.x,en:1,u:'https://nvd.nist.gov/vuln/detail/'+encodeURIComponent(c.c)})}
+for(const n of V.imprensa?.itens||[])a.push({id:'i'+n.u,k:'i',t:n.t,p:n.p,s:0,m:W.pais.includes(n.p),h:n.n,x:`Notícia, ${pn(n.p)}`,u:/^https?:/.test(n.u)?n.u:''});
+for(const[d,r]of Object.entries(dns))for(const q of r.al||[])a.push({id:'d'+d+q.id,k:'d',t:r.t,s:q.s,m:true,h:`${d}: ${q.h}`,x:q.x,u:''});
+a.sort((x,y)=>ms(y.t)-ms(x.t));EV=a;
+if(vistos){const nn=a.filter(e=>!vistos.has(e.id));if(nn.length&&!quieto){nn.forEach(e=>novos.add(e.id));const im=nn.filter(e=>e.s||e.m&&e.k!=='n');if(im.length)avisar(im);if(aba==='mapa')nn.filter(e=>e.k==='r').slice(0,12).forEach((e,i)=>setTimeout(()=>pulso(e,1),i*500))}}
+vistos=new Set(a.map(e=>e.id));pintar()};
+/* Alertas */
+let ac,som=false,noti=false,avt;const bip=n=>{if(!som)return;try{ac.resume();for(let i=0;i<=n;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=n>1?880:560;o.connect(g).connect(ac.destination);const t=ac.currentTime+i*.28;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.start(t);o.stop(t+.25)}}catch{}};
+const avisar=l=>{const g=Math.max(...l.map(e=>e.s)),me=l.filter(e=>e.m),e=l.find(e=>e.s===g&&g)||me[0];const t=e.h+(l.length>1?` e mais ${l.length-1}`:'');$('aviso').textContent=t;$('aviso').className='n'+g;$('aviso').hidden=false;clearTimeout(avt);avt=setTimeout(()=>$('aviso').hidden=true,g>1?6e4:9e3);bip(g);if(noti&&g)try{new Notification('Central de ciberameaças',{body:t})}catch{}};
+$('aviso').onclick=()=>{$('aviso').hidden=true;ir('fluxo')};
+$('som').onclick=()=>{som=!som;if(som){ac??=new AudioContext;bip(0)}$('som').setAttribute('aria-pressed',som)};
+$('noti').onclick=async()=>{if(!noti){let p='denied';try{p=await Notification.requestPermission()}catch{}if(p!=='granted'){$('aviso').className='n1';$('aviso').textContent='Este navegador ou esta página não permite notificações. O aviso na tela e o som continuam funcionando.';$('aviso').hidden=false;return}}noti=!noti;$('noti').setAttribute('aria-pressed',noti)};
+/* Desenho */
+const li=(e,b)=>`<li class="${novos.has(e.id)?'novo':''}"><time>${ha(e.t)}</time><div><b>${e.u?`<a href="${esc(e.u)}">${esc(e.h)}</a>`:esc(e.h)}</b><p${e.en?' lang="en"':''}>${esc(e.x)}</p></div><div>${b?`<button data-c="${esc(e.id)}">Ciente</button>`:e.s?`<span class="tag t${e.s}">${e.s>1?'Crítico':'Atenção'}</span>`:e.m?'<span class="tag t0">Sua lista</span>':''}</div></li>`;
+const vazio=t=>`<li><time></time><div class="mut">${t}</div></li>`;
+const pend=()=>EV.filter(e=>e.s&&!ciente.has(e.id)).sort((a,b)=>b.s-a.s||ms(b.t)-ms(a.t));
+const NV=['Normal','Atenção','Crítico'];let nF=30,nV=30;
+const barras=(id,r,f)=>{const m=r[0]?.[1]||1;$(id).innerHTML=r.map(([n,v])=>`<div><span>${esc(f(n))}</span><b>${nf(v)}</b></div><i style="width:${100*v/m}%"></i>`).join('')||'<p class="mut">Nenhuma vítima com esse filtro.</p>'};
+const conta=(a,f)=>Object.entries(a.reduce((o,e)=>{const k=f(e);o[k]=(o[k]||0)+1;return o},{})).sort((x,y)=>y[1]-x[1]);
+const R={
+painel(){const p=pend(),r=V.ransom?.itens||[],ag=Date.now(),em=(d,f=()=>1)=>r.filter(e=>ag-ms(e.t)<d*DIA&&f(e)).length;
+$('nv').textContent=NV[nv];$('nv').style.color=['var(--mint)','var(--warn)','var(--bad)'][nv];$('nvt').textContent=p.length?`${p.length} ${p.length===1?'item espera':'itens esperam'} sua confirmação.`:'Nada pendente nas fontes públicas para o que você cadastrou.';
+$('acao').innerHTML=p.slice(0,document.body.classList.contains('tv')?5:25).map(e=>li(e,1)).join('')||vazio('Nenhuma pendência. Para vigiar mais, complete “Meus alvos”.');$('todos').hidden=!p.length;
+$('st').innerHTML=[[em(1),'vítimas anunciadas no mundo em 24 horas'],[em(7,e=>e.p==='BR'),'vítimas no Brasil em 7 dias'],[em(7,e=>e.s==='Healthcare'),'vítimas do setor de saúde no mundo em 7 dias'],[(D.kev?.itens||[]).filter(i=>ag-ms(i.data)<7.5*DIA).length,'falhas novas em exploração confirmada em 7 dias']].map(x=>`<div><div class="num">${nf(x[0])}</div><span>${x[1]}</span></div>`).join('');
+const di=[];for(let i=29;i>=0;i--){di.push([i,r.filter(e=>{const d=(ag-ms(e.t))/DIA;return d>=i&&d<i+1}).length])}const mx=Math.max(1,...di.map(d=>d[1])),tot=di.reduce((a,d)=>a+d[1],0);
+$('dias').innerHTML=di.map(d=>`<i style="height:${100*d[1]/mx}%" title="${d[0]?'há '+d[0]+' d':'últimas 24 h'}: ${d[1]}"></i>`).join('');$('diast').textContent=`${nf(tot)} em 30 dias, média de ${nf(Math.round(tot/30))} por dia. Pico de ${mx}. À direita, as últimas 24 horas.`},
+mapa(){const j=+$('mj').value,z=$('ms').value,r=(V.ransom?.itens||[]).filter(e=>Date.now()-ms(e.t)<j*DIA&&(!z||e.s===z)),c=conta(r.filter(e=>e.p),e=>e.p),sem=r.filter(e=>!e.p).length,mx=c[0]?.[1]||1,by=Object.fromEntries(MP.filter(m=>m.c).map(m=>[m.c,m]));
+$('mt').textContent=`${nf(r.length)} vítimas anunciadas em ${j===1?'24 horas':j+' dias'}`;
+$('svg').innerHTML=MP.filter(m=>m.d).map(m=>`<path class="land${m.c==='BR'?' br':''}" d="${m.d}"/>`).join('')+c.map(([k,v],i)=>{const m=by[k];return m?`<circle class="bub${k===pf?' on':''}" data-p="${k}" cx="${m.x}" cy="${m.y}" r="${(4+30*Math.sqrt(v/mx)).toFixed(1)}"><title>${esc(m.n)}: ${v}</title></circle>`:''}).join('')+c.map(([k,v],i)=>{const m=by[k];return m&&(i<4||k==='BR')?`<text class="lb" x="${m.x}" y="${m.y+4}" text-anchor="middle">${v}</text>`:''}).join('')+'<g id="pg"></g>';
+if(pf){const q=r.filter(e=>e.p===pf);$('pt').textContent=`${pn(pf)}: ${nf(q.length)} por setor`;barras('ps',conta(q,e=>e.s).slice(0,10),sn)}else{$('pt').textContent='Países mais atingidos';barras('ps',c.slice(0,10),pn);if(sem)$('ps').insertAdjacentHTML('beforeend',`<p class="mut">Mais ${nf(sem)} sem país informado.</p>`)}$('pl').hidden=!pf},
+fluxo(){const t=$('ft').value,p=$('fp').value,m=$('fm').getAttribute('aria-pressed')==='true',l=EV.filter(e=>(!t||e.k===t)&&(!p||e.p===p)&&(!m||e.m||e.s)&&(t==='n'||e.k!=='n'||e.n>=9||e.m));const n=document.body.classList.contains('tv')?9:nF;$('fl').innerHTML=l.slice(0,n).map(e=>li(e)).join('')||vazio('Nenhum evento com esses filtros.');$('fx').hidden=l.length<=n},
+falhas(){const b=$('vb').value.trim().toLowerCase(),me=$('vm').getAttribute('aria-pressed')==='true',c=$('vc').getAttribute('aria-pressed')==='true',l=EV.filter(e=>e.k==='n'&&(!me||e.m)&&(!c||e.n>=9)&&(!b||(e.h+e.x).toLowerCase().includes(b)));const n=document.body.classList.contains('tv')?8:nV;$('vl').innerHTML=l.slice(0,n).map(e=>li(e)).join('')||vazio('Nenhuma falha com esses filtros.');$('vx').hidden=l.length<=n;$('vt').textContent=`${nf(l.length)} falhas publicadas nas últimas 48 horas`},
+alvos(){const f=[['forn','Fornecedores e produtos','Ex.: Fortinet','Marca como aparece no produto. A lista inicial é só sugestão.'],['sup','Domínios de fornecedores','Ex.: fornecedor.com.br','Avisa se um grupo de ransomware citar a empresa.'],['dom','Seus domínios','Ex.: suaempresa.com.br','Confere proteção de e-mail e avisa se e-mail ou DNS mudarem.'],['set','Setores',''],['pais','Países','']];
+$('wl').innerHTML=f.map(([k,n,ph,h])=>`<div class="pan"><h3>${n}</h3>${h?`<p class="mut">${h}</p>`:''}<div class="chips">${W[k].map((v,i)=>`<button data-r="${k}" data-i="${i}" aria-label="Remover ${esc(k==='set'?sn(v):k==='pais'?pn(v):v)}">${esc(k==='set'?sn(v):k==='pais'?pn(v):v)} ×</button>`).join('')||'<span class="mut">Nada cadastrado.</span>'}</div>${ph?`<form class="add" data-k="${k}"><input id="in-${k}" list="${k==='forn'?'lf':''}" placeholder="${ph}" aria-label="${n}"><button>Incluir</button></form>`:`<select id="in-${k}" data-k="${k}" aria-label="Incluir em ${n}"><option value="">Incluir…</option>${(k==='set'?Object.keys(ST).filter(Boolean).map(s=>[s,sn(s)]):Object.entries(PN)).filter(x=>!W[k].includes(x[0])).sort((a,b)=>a[1].localeCompare(b[1],'pt')).map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('')}</select>`}${k==='dom'?W.dom.map(d=>`<div class="dom"><b>${esc(d)}</b>${dns[d]?`<ul>${dns[d].r.map(x=>`<li class="${x[0]?'':'t1'}">${esc(x[1])}</li>`).join('')}</ul><p class="mut">Verificado ${ha(dns[d].t)}</p>`:`<p class="mut">${VIVO?'Verificando…':'A verificação de domínio funciona na versão ao vivo.'}</p>`}</div>`).join(''):''}</div>`).join('')+`<datalist id="lf">${[...new Set((D.kev?.itens||[]).map(i=>i.forn))].sort().map(x=>`<option>${esc(x)}`).join('')}</datalist>`},
+guia(){if(!$('guia').firstChild)$('guia').innerHTML='<iframe src="guia.html" title="Guia: prevenção, avaliação de risco e plano de resposta"></iframe>'}};
+const pintar=()=>{nv=pend()[0]?.s||0;$('pn').textContent=NV[nv];$('pn').className='pill n'+nv;document.title=(nv?`(${pend().length}) `:'')+'Central de ciberameaças';const a=document.activeElement,id=a?.id,val=a?.value,ed=aba==='alvos'&&id?.startsWith('in-');R[aba]();if(ed&&$(id)){$(id).value=val;$(id).focus()}status()};
+const status=()=>{const f=[['Ransomware',V.ransom?.coletado],['Exploração (CISA)',D.kev?.coletado],['Falhas (NVD)',estado.nvd||V.nvd?.coletado],['Imprensa',V.imprensa?.coletado]];
+$('fontes').innerHTML=f.map(([n,t])=>{const v=t&&Date.now()-ms(t)>45*6e4;return`<span><i class="${!VIVO?'o':!t||v?'w':''}"></i><b>${n}</b> ${t?ha(t):'sem dados'}</span>`}).join('')+(VIVO?'':'<span><b>Demonstração:</b> esta cópia mostra a última coleta e não se atualiza sozinha.</span>')};
+/* Pulsos no mapa */
+let ri=0;const pulso=(e,l)=>{const m=MP.find(x=>x.c&&x.c===e.p),g=$('pg');if(!m||!g)return;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','pulse'+(l?' live':''));c.setAttribute('cx',m.x);c.setAttribute('cy',m.y);g.append(c);setTimeout(()=>c.remove(),2500);$('mr').textContent=`${l?'Agora':ha(e.t)}: ${pn(e.p)}, ${sn(e.z).toLowerCase()}. ${e.x}`};
+setInterval(()=>{if(aba!=='mapa'||document.hidden)return;const j=+$('mj').value,z=$('ms').value,l=EV.filter(e=>e.k==='r'&&e.p&&(!z||e.z===z)&&(!pf||e.p===pf)&&Date.now()-ms(e.t)<j*DIA).slice(0,60);if(l.length){ri=(ri+1)%l.length;pulso(l[l.length-1-ri])}},1800);
+/* Fontes */
+const j1=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(r.status+' '+u);return r.json()},pega=async n=>{if(VIVO)try{return await j1(RAW+n)}catch{}return j1(n)};
+const coleta=async()=>{const[a,b]=await Promise.allSettled([pega('dados.json'),pega('vivo.json')]);if(a.value)D=a.value;if(b.value){const x=V.nvd;V=b.value;if(x&&V.nvd){const m=new Map(V.nvd.itens.map(c=>[c.c,c]));x.itens.forEach(c=>m.has(c.c)||m.set(c.c,c));V.nvd.itens=[...m.values()].filter(c=>Date.now()-ms(c.t)<2*DIA)}}montar()};
+const nvd=async()=>{if(!VIVO||document.hidden)return;try{const f=d=>d.toISOString().slice(0,19)+'.000',d=await j1(`https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=${f(new Date(Date.now()-3*36e5))}&pubEndDate=${f(new Date)}&resultsPerPage=500`),m=new Map((V.nvd?.itens||[]).map(c=>[c.c,c]));
+for(const{cve:c}of d.vulnerabilities){const n=Math.max(0,...Object.entries(c.metrics||{}).filter(([k])=>/^cvssMetricV[34]/.test(k)).flatMap(([,a])=>a.map(x=>x.cvssData.baseScore)));if(n>=7&&c.vulnStatus!=='Rejected')m.set(c.id,{c:c.id,t:c.published.slice(0,16),n,x:(c.descriptions.find(x=>x.lang==='en')?.value||'').slice(0,260)})}
+V.nvd={...V.nvd,itens:[...m.values()]};quieto=!estado.nvd;estado.nvd=new Date().toISOString();montar();quieto=false}catch(e){console.warn('NVD',e.message)}};
+const doh=async(n,t)=>{const r=await j1(`https://dns.google/resolve?name=${encodeURIComponent(n)}&type=${t}`);return{ad:r.AD,s:r.Status,a:(r.Answer||[]).filter(x=>x.type===({TXT:16,MX:15,NS:2,CAA:257})[t]).map(x=>x.data.replace(/^"|"$/g,'').replace(/" "/g,''))}};
+const dominio=async d=>{try{const[tx,dm,mx,ns,ca]=await Promise.all([doh(d,'TXT'),doh('_dmarc.'+d,'TXT'),doh(d,'MX'),doh(d,'NS'),doh(d,'CAA')]),t=new Date().toISOString().slice(0,16);
+if(tx.s===3){dns[d]={t,r:[[0,'Domínio não encontrado no DNS. Confira a grafia.']],al:[]};return}
+const spf=tx.a.find(x=>/^v=spf1/i.test(x)),dk=dm.a.find(x=>/^v=DMARC1/i.test(x)),p=dk?.match(/;\s*p=(\w+)/i)?.[1]?.toLowerCase(),al=[],o=l=>[...l].map(x=>x.toLowerCase().replace(/\.$/,'')).sort().join(' '),ant=ler('central-dns',{}),k=ant[d],agora={mx:o(mx.a),ns:o(ns.a)};
+for(const[q,n]of[['mx','servidor de e-mail (MX)'],['ns','servidores DNS (NS)']])if(k&&k[q]!==agora[q])al.push({id:q+agora[q],s:2,h:`${n} mudou`,x:`Antes: ${k[q]||'nenhum'}. Agora: ${agora[q]||'nenhum'}. Se não foi você, trate como invasão e fale com o registro do domínio.`});
+if(!k)gravar('central-dns',{...ant,[d]:agora});
+if(!dk||p==='none'||!spf)al.push({id:'mail'+(p||'')+!!spf,s:1,h:'e-mail pode ser falsificado',x:'Configure SPF e DMARC em modo “quarantine” ou “reject” com quem cuida do domínio.'});
+dns[d]={t,agora,al,r:[[!!spf,spf?'SPF configurado':'Sem SPF: qualquer servidor pode enviar em seu nome'],[!!dk&&p!=='none',dk?p==='none'?'DMARC só observa (p=none), não bloqueia':`DMARC ativo (${p})`:'Sem DMARC: falsificação não é bloqueada'],[1,mx.a.length?`E-mail em ${mx.a.map(x=>x.split(' ').pop().replace(/\.$/,'')).slice(0,2).join(', ')}`:'Não recebe e-mail'],[ca.a.length,ca.a.length?'CAA limita quem emite certificados':'Sem CAA: qualquer autoridade pode emitir certificado'],[tx.ad,tx.ad?'DNSSEC ativo':'Sem DNSSEC']]}}catch(e){console.warn('DNS',e.message)}};
+const dominios=async()=>{if(!VIVO)return;await Promise.all(W.dom.map(dominio));montar()};
+/* Ações */
+const salva=async()=>{gravar('central-alvos',W);hs={};for(const d of[...W.sup,...W.dom])hs[await hash(d)]=d;const v=vistos;vistos=null;montar();if(v)v.forEach(i=>vistos.add(i))};
+$('wl').onsubmit=async e=>{e.preventDefault();const k=e.target.dataset.k,i=$('in-'+k),v=k==='forn'?i.value.trim().slice(0,40):norm(i.value);if(!v){i.setCustomValidity('Informe um domínio, como empresa.com.br');i.reportValidity();i.oninput=()=>i.setCustomValidity('');return}i.value='';if(!W[k].some(x=>x.toLowerCase()===v.toLowerCase()))W[k].push(v);await salva();$('in-'+k).focus();if(k==='dom')dominios()};
+$('wl').onchange=e=>{const k=e.target.dataset.k;if(e.target.tagName==='SELECT'&&e.target.value){W[k].push(e.target.value);e.target.value='';salva()}};
+$('wl').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const[d]=W[b.dataset.r].splice(+b.dataset.i,1);if(b.dataset.r==='dom'){delete dns[d];const a=ler('central-dns',{});delete a[d];gravar('central-dns',a)}salva()};
+const marcar=l=>{l.forEach(e=>{ciente.add(e.id);if(e.k==='d')for(const[d,r]of Object.entries(dns))if(e.id.startsWith('d'+d)&&r.agora){const a=ler('central-dns',{});a[d]=r.agora;gravar('central-dns',a)}});gravar('central-ciente',[...ciente].slice(-800));pintar()};
+$('acao').onclick=e=>{const b=e.target.closest('[data-c]');if(b)marcar(EV.filter(x=>x.id===b.dataset.c))};$('todos').onclick=()=>marcar(pend());
+$('svg').onclick=e=>{const p=e.target.dataset?.p;if(p){pf=pf===p?'':p;R.mapa()}};$('pl').onclick=()=>{pf='';R.mapa()};$('mj').onchange=$('ms').onchange=()=>R.mapa();
+const tg=(id,f)=>$(id).onclick=()=>{$(id).setAttribute('aria-pressed',$(id).getAttribute('aria-pressed')!=='true');f()};tg('fm',()=>R.fluxo());tg('vm',()=>R.falhas());tg('vc',()=>R.falhas());$('ft').onchange=$('fp').onchange=()=>{nF=30;R.fluxo()};$('fx').onclick=()=>{nF+=40;R.fluxo()};$('vb').oninput=()=>{nV=30;R.falhas()};$('vx').onclick=()=>{nV+=40;R.falhas()};
+/* Modos */
+const ABA={painel:'Meu painel',mapa:'Mapa',fluxo:'Fluxo ao vivo',falhas:'Falhas novas',alvos:'Meus alvos',guia:'Prevenção e resposta'};
+$('nav').innerHTML=Object.entries(ABA).map(([k,n])=>`<button role="tab" id="t-${k}" data-a="${k}" aria-controls="${k}">${n}</button>`).join('');
+const ir=a=>{aba=ABA[a]?a:'painel';for(const k in ABA){$(k).hidden=k!==aba;$('t-'+k).setAttribute('aria-selected',k===aba)}pintar()};
+$('nav').onclick=e=>{const a=e.target.dataset.a;if(a){ir(a);try{history.replaceState(null,'','#'+a)}catch{}}};addEventListener('hashchange',()=>{ir(location.hash.slice(1));scrollTo(0,0)});
+let rt,wl;const CIC=['painel','mapa','fluxo','falhas'],SEG=25;const plantao=async on=>{document.body.classList.toggle('tv',on);clearInterval(rt);$('barra').style.width=0;if(!on){try{if(document.fullscreenElement)await document.exitFullscreen();wl?.release()}catch{}ir(aba);return}
+try{await document.documentElement.requestFullscreen()}catch{}try{wl=await navigator.wakeLock.request('screen')}catch{}let s=0,i=0;scrollTo(0,0);ir(CIC[0]);rt=setInterval(()=>{s++;$('barra').style.width=100*s/SEG+'%';if(s>=SEG){s=0;ir(CIC[++i%CIC.length])}},1000)};
+$('tv').onclick=()=>plantao(true);$('sair').onclick=()=>plantao(false);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('tv'))plantao(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('tv'))plantao(false)});
+const rel=()=>$('clock').textContent=new Date().toLocaleTimeString('pt-BR');rel();setInterval(rel,1000);setInterval(status,3e4);
+(async()=>{try{MP=await j1('mapa.json');PN=Object.fromEntries(MP.filter(m=>m.c).map(m=>[m.c,m.n]))}catch(e){console.error(e)}
+$('ms').innerHTML='<option value="">Todos os setores</option>'+Object.keys(ST).filter(Boolean).map(s=>`<option value="${esc(s)}">${esc(sn(s))}</option>`).join('');$('fp').innerHTML='<option value="">Todos os países</option>'+Object.entries(PN).sort((a,b)=>a[1].localeCompare(b[1],'pt')).map(x=>`<option value="${x[0]}"${''}>${esc(x[1])}</option>`).join('');
+for(const d of[...W.sup,...W.dom])hs[await hash(d)]=d;ir(location.hash.slice(1));await coleta();scrollTo(0,0);if(!V.ransom&&!D.kev)$('nvt').textContent='Não foi possível carregar os dados. Recarregue a página.';
+if(VIVO){nvd();dominios();setInterval(()=>document.hidden||coleta(),6e4);setInterval(nvd,3e5);setInterval(dominios,18e5);document.addEventListener('visibilitychange',()=>document.hidden||coleta())}})();
+}</script></body></html>

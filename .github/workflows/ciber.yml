@@ -1,0 +1,49 @@
+name: Central de ciberameacas
+
+# Coleta a cada 10 minutos e publica os dados na branch "ciber-dados", sempre
+# com um unico commit: a main nao recebe commits nem cresce por causa disso.
+# O painel (docs/ciber) le os dados dessa branch. Nao usa chaves nem o monitor.db.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: central-ciber
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ciber
+            docs/ciber
+          sparse-checkout-cone-mode: true
+          filter: blob:none
+      - name: Coletar e publicar
+        run: |
+          mkdir -p "$RUNNER_TEMP/dados"
+          # Continua a partir da ultima coleta; na primeira vez, dos arquivos do repositorio.
+          if git fetch --depth 1 origin ciber-dados; then
+            for f in dados.json vivo.json; do git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/dados/$f"; done
+          else
+            cp docs/ciber/dados.json docs/ciber/vivo.json "$RUNNER_TEMP/dados/"
+          fi
+          falha=0; python3 ciber/coletar.py --dir "$RUNNER_TEMP/dados" || falha=1
+          origem="$(git remote get-url origin)"
+          auth="$(git config --get http.https://github.com/.extraheader)"
+          cd "$RUNNER_TEMP/dados"
+          git init -q -b ciber-dados
+          git add dados.json vivo.json
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Dados de $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git -c http.https://github.com/.extraheader="$auth" push -qf "$origem" ciber-dados
+          exit $falha
