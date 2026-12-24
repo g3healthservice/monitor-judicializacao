@@ -41,7 +41,7 @@ jobs:
           fi
           python3 ciber/coletar.py --dir "$RUNNER_TEMP/dados"
 
-      # Sem o segredo CIBER_ALVOS, so avisa que os alertas estao desligados.
+      # Sem o segredo CIBER_ALVOS, vale a lista ciber/alvos_publicos.json.
       - name: Alertar por e-mail
         if: ${{ !cancelled() }}
         env:
