@@ -36,3 +36,11 @@ desligada. Sem `CIBER_ALVOS`, vale `alvos_publicos.json`: só marcas comuns, nun
 Repositório e logs são públicos: o script não imprime lista, destinatários nem o que casou. O estado
 (`alertas.json`) guarda os ids de todos os eventos vistos e HMACs do DNS, com chave que só existe no segredo.
 Para desligar, remova a etapa "Alertar por e-mail" do workflow.
+
+## Coleta rápida (Supabase)
+
+O agendador do GitHub atrasa horas neste repositório. Por isso, o projeto Supabase `central-ciber` coleta
+CISA KEV, EPSS e NVD a cada 10 minutos (`ciber/supabase/`) e publica `rapido.json`. A página usa, fonte a fonte,
+o dado mais novo entre ele e o do GitHub; se o Supabase parar, tudo segue pelo GitHub. Ransomware, imprensa e
+e-mails dependem só do GitHub: o ransomware.live não atende a rede do Supabase. Ao mudar `coletar.py`,
+mude também `coleta.js` e publique a função de novo.
