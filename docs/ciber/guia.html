@@ -1,45 +1,45 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Guia de ciberameaças</title>
-<meta name="claude:search" content="Painel de cibersegurança em português: falhas em exploração ativa, ransomware, mapas de ataque ao vivo, autoavaliação de risco, rotina de antecipação e plano de resposta a incidentes. A pessoa filtra falhas pelos fornecedores que usa e responde 14 perguntas para ver o que corrigir primeiro. Visual preto e branco com campo verde-menta. Também: cyber threat dashboard, SOC, CISA KEV.">
+<meta name="claude:search" content="Painel de cibersegurança em português: falhas em exploração ativa, ransomware, mapas de ataque ao vivo, autoavaliação de risco, rotina de antecipação e plano de resposta a incidentes. A pessoa filtra falhas pelos fornecedores que usa e responde 14 perguntas para ver o que corrigir primeiro. Também: cyber threat dashboard, SOC, CISA KEV.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0d0c);--ink:light-dark(#0a0a0a,#f3f5f3);--mut:light-dark(#555,#a9b0ab);--line:light-dark(#d8d8d8,#303431);--field:light-dark(#b8f5d0,#12261b);--fink:light-dark(#0a0a0a,#b8f5d0);--soft:light-dark(#f3f3f3,#181a18);--bar:light-dark(#0a0a0a,#5c8a6f);--hot:light-dark(#0a0a0a,#b8f5d0);--bad:light-dark(#b3141d,#ff8d8d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#15161a;--ink:#f7f6f4;--mut:#b4b6c0;--line:#3a3d47;--field:#1f2127;--fink:#f7f6f4;--soft:#1b1c21;--bar:#8a8e9c;--hot:#ff7383;--bad:#ff7383}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Red Hat Display","Red Hat Text",sans-serif;line-height:1.1;margin:0}
 h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;text-wrap:balance}h2{font-size:clamp(26px,3vw,38px);text-wrap:balance}h3{font-size:19px;line-height:1.25}
 p{margin:10px 0;max-width:68ch}a{color:inherit;text-underline-offset:3px}small,.mut{color:var(--mut);font-size:14px}
 .band{padding:clamp(32px,4.5vw,64px) max(5vw,16px,calc((100vw - 1240px)/2))}.field{background:var(--field);color:var(--fink)}.field .mut{color:inherit;opacity:.85}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 .hero>*{padding:clamp(28px,4vw,56px) max(4vw,16px)}.hero>.field{padding-left:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;flex-direction:column;gap:22px;justify-content:space-between}.hero>.plot{padding-right:max(5vw,16px,calc((100vw - 1240px)/2))}
 .big{font-size:clamp(88px,13vw,176px);font-weight:700;line-height:.85;letter-spacing:-.04em}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.trio b{display:block;font:700 28px/1.1 "Space Grotesk",sans-serif}.trio span{font-size:14px;line-height:1.35;display:block}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.trio b{display:block;font:700 28px/1.1 "Red Hat Display",sans-serif}.trio span{font-size:14px;line-height:1.35;display:block}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px,calc((100vw - 1240px)/2))}
 nav a{flex:none;padding:12px 12px 12px 0;margin-right:10px;text-decoration:none;font-weight:600;font-size:15px}nav a:hover{text-decoration:underline}
-svg{display:block;width:100%;height:320px;overflow:visible}svg text{fill:var(--mut);font:13px Inter,sans-serif}svg .v{fill:var(--ink);font-weight:600}
+svg{display:block;width:100%;height:320px;overflow:visible}svg text{fill:var(--mut);font:13px "Red Hat Text",sans-serif}svg .v{fill:var(--ink);font-weight:600}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;font-size:14px;border-radius:4px;display:none}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:26px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
 button,input[type=search]{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ink);border-radius:4px;min-height:44px;padding:8px 14px}
 button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:hover{text-decoration:underline}input[type=search]{flex:1 1 260px}
-:focus-visible{outline:3px solid light-dark(#0a7a45,#b8f5d0);outline-offset:2px}
+:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
 table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-size:14px;color:var(--mut);font-weight:600}th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}td b{font-weight:600}
 .tag{display:inline-block;border:1px solid currentColor;border-radius:3px;padding:0 6px;font-size:13px;font-weight:600;white-space:nowrap}.bad{color:var(--bad)}
-.bars{display:grid;gap:14px;margin-top:16px}.bars div.t{display:flex;justify-content:space-between;gap:12px}.bars div.t b{font-family:"Space Grotesk",Inter,sans-serif}
+.bars{display:grid;gap:14px;margin-top:16px}.bars div.t{display:flex;justify-content:space-between;gap:12px}.bars div.t b{font-family:"Red Hat Display","Red Hat Text",sans-serif}
 .bars i{display:block;height:14px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px;margin-top:5px}.field .bars i{background:var(--hot)}
 .q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:16px 0;border-top:1px solid var(--line);align-items:center}.q p{margin:4px 0 0;font-size:15px;color:var(--mut)}
 .q div.o{display:flex}.q button{border-radius:0;margin-left:-1px;padding:8px 12px}
 .risk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:20px;align-items:start}
 .side{position:sticky;top:64px;background:var(--field);color:var(--fink);padding:24px}.side ol{padding-left:20px;margin:10px 0 0}.side li{margin:6px 0}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:26px}.steps ul{padding-left:18px;margin:10px 0 0}.steps li{margin:7px 0;font-size:15px}.steps section{border-top:4px solid currentColor;padding-top:14px}
-[hidden]{display:none!important}
+[hidden]{display:none!important}.volta{margin:0;padding:8px max(5vw,16px,calc((100vw - 1240px)/2));max-width:none}.volta a{display:inline-block;padding:10px 0;font-weight:700}
 @media(min-width:901px){svg{height:460px}}@media(max-width:900px){.hero,.two,.risk{grid-template-columns:minmax(0,1fr)}.hero>.field,.hero>.plot{padding-inline:max(5vw,16px)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.side{position:static;order:-1}}
 @media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr)}.trio b{font-size:23px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mut);font-size:14px}}
 </style></head><body>
+<p class="volta"><a href="index.html#protecao">← Voltar para a Central</a></p>
 <header class="hero">
  <div class="field">
   <div><h1 id="titulo">Falhas que criminosos já estão usando</h1><p id="sub">Carregando os dados da CISA…</p></div>
@@ -229,5 +229,5 @@ const R=D.ransom;if(R){$('ransom').hidden=false;bars('rg',R.grupos.slice(0,6));c
 const h=s=>new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),L={kev:'CISA KEV',epss:'FIRST EPSS',ransom:'Ransomware.live'},ok=Object.keys(L).filter(k=>D[k]),no=Object.keys(L).filter(k=>!D[k]);
 $('rod').textContent='Dados coletados: '+ok.map(k=>`${L[k]} em ${h(D[k].coletado)}`).join('; ')+'.'+(no.length?` Ainda sem coleta: ${no.map(k=>L[k]).join(', ')}.`:'')};
 const loc=()=>fetch('dados.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-(location.hostname.endsWith('github.io')?fetch('https://raw.githubusercontent.com/g3healthservice/monitor-judicializacao/ciber-dados/dados.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(loc).then(async d=>{const r=await fetch('https://eistnyshvyjoxhcdlegv.supabase.co/storage/v1/object/public/ciber/rapido.json').then(r=>r.ok?r.json():{}).catch(()=>({}));for(const k of['kev','epss'])if(r[k]?.coletado>(d[k]?.coletado||''))d[k]=r[k];return d}):loc()).then(inicio).catch(e=>{console.error(e);$('sub').textContent='Não foi possível carregar os dados da CISA agora. Recarregue a página. O restante do painel funciona normalmente.'});
+(location.hostname.endsWith('github.io')?fetch('https://raw.githubusercontent.com/g3healthservice/monitor-judicializacao/ciber-dados/dados.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(loc).then(async d=>{const r=await fetch('https://eistnyshvyjoxhcdlegv.supabase.co/storage/v1/object/public/ciber/rapido.json').then(r=>r.ok?r.json():{}).catch(()=>({}));for(const k of['kev','epss'])if(r[k]?.coletado>(d[k]?.coletado||''))d[k]=r[k];return d}):loc()).then(inicio).then(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView()).catch(e=>{console.error(e);$('sub').textContent='Não foi possível carregar os dados da CISA agora. Recarregue a página. O restante do painel funciona normalmente.'});
 }</script></body></html>
