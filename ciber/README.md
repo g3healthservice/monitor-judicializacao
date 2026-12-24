@@ -1,6 +1,6 @@
 # Central de ciberameaças
 
-- `docs/ciber/index.html`: a central, com os modos Meu painel, Mapa, Fluxo ao vivo, Falhas novas, Meus alvos, Prevenção e resposta e plantão (tela cheia).
+- `docs/ciber/index.html`: a central, com as seções Hoje (situação e tarefas), Mapa, Novidades, Empresa (marcas, parceiros, domínios e avisos), Proteção (checklist e resposta a ataque) e modo TV. Os endereços antigos (`#alvos`, `#fluxo`…) continuam valendo.
 - `docs/ciber/guia.html`: prevenção, avaliação de risco e plano de resposta. Os números de relatórios e as notícias dali são texto fixo: revisar à mão.
 
 ```bash
@@ -29,7 +29,7 @@ automatizado e por isso aparece só como link no guia.
 ## Alertas por e-mail
 
 `ciber/alertar.py` roda depois de cada coleta e envia e-mail só quando algo **crítico** novo atinge a lista.
-Segredos: `CIBER_ALVOS` (botão "Copiar minha lista", em Meus alvos) e os mesmos `SMTP_USER`, `SMTP_PASSWORD`
+Segredos: `CIBER_ALVOS` (botão "Copiar minha lista", em Empresa, Avançado) e os mesmos `SMTP_USER`, `SMTP_PASSWORD`
 e `ALERT_EMAIL_TO` do monitor de licitações. Sem os de SMTP, a etapa apenas avisa que está
 desligada. Sem `CIBER_ALVOS`, vale `alvos_publicos.json`: só marcas comuns, nunca parceiros ou domínios.
 

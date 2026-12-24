@@ -1,6 +1,6 @@
 """Alerta por e-mail quando algo CRITICO atinge a lista de alvos.
 
-Le a lista do segredo CIBER_ALVOS (JSON copiado em "Meus alvos" na central). Sem o
+Le a lista do segredo CIBER_ALVOS (JSON copiado em "Empresa" na central). Sem o
 segredo, usa alvos_publicos.json, que so pode ter marcas comuns: qualquer um le.
 O repositorio e os logs sao publicos: este script NUNCA imprime a lista, os
 destinatarios nem o que casou com ela.
@@ -145,7 +145,7 @@ def rodar(pasta: Path, env, agora: datetime) -> int:
     try:
         alvos = carregar_alvos(env.get("CIBER_ALVOS") or PUBLICOS.read_text("utf-8"))
     except Exception:
-        print("CIBER_ALVOS invalido: copie a lista de novo em Meus alvos.", file=sys.stderr)
+        print("CIBER_ALVOS invalido: copie a lista de novo em Empresa, na central.", file=sys.stderr)
         return 1
     dados, vivo, estado = ler(pasta / "dados.json"), ler(pasta / "vivo.json"), ler(pasta / "alertas.json")
     if estado.get("modo") != modo:  # primeira vez, ou trocou de lista: confirma e reavalia tudo
