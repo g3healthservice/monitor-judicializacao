@@ -47,6 +47,20 @@ def test_sem_segredos_nao_faz_nada(cena):
     assert not cena.saida and not (cena.pasta / "alertas.json").exists()
 
 
+def test_sem_segredo_de_alvos_usa_lista_publica_e_troca_confirma(cena):
+    sem = {k: v for k, v in ENV.items() if k != "CIBER_ALVOS"}
+    cena.dados(kev=[_kev("CVE-1", "Microsoft"), _kev("CVE-2")])
+    cena.rodar(sem), cena.rodar(sem)
+    assert len(cena.saida) == 1
+    assert "CVE-1" in cena.saida[0].get_content() and "CVE-2" not in cena.saida[0].get_content()
+    cena.rodar()
+    assert "ativos" in cena.saida[1].get_content() and "CVE-2" in cena.saida[1].get_content()
+
+
+def test_lista_publica_so_tem_marcas():
+    assert set(json.loads(a.PUBLICOS.read_text())) == {"forn"}
+
+
 def test_confirma_ativacao_uma_vez(cena):
     cena.rodar(), cena.rodar()
     assert [m["Subject"] for m in cena.saida] == ["Alertas da central de ciberameaças ativados"]

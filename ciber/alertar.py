@@ -1,6 +1,7 @@
 """Alerta por e-mail quando algo CRITICO atinge a lista de alvos.
 
-Le a lista do segredo CIBER_ALVOS (JSON copiado em "Meus alvos" na central).
+Le a lista do segredo CIBER_ALVOS (JSON copiado em "Meus alvos" na central). Sem o
+segredo, usa alvos_publicos.json, que so pode ter marcas comuns: qualquer um le.
 O repositorio e os logs sao publicos: este script NUNCA imprime a lista, os
 destinatarios nem o que casou com ela.
 
@@ -27,6 +28,7 @@ from pathlib import Path
 from coletar import baixar, dominio, gravar, ler, marca
 
 PAINEL = "https://g3healthservice.github.io/monitor-judicializacao/ciber/"
+PUBLICOS = Path(__file__).with_name("alvos_publicos.json")
 TIPOS = {"MX": 15, "NS": 2}
 
 
@@ -39,7 +41,7 @@ def carregar_alvos(texto: str) -> dict:
         "dom": sorted({dominio(x) for x in lista("dom")} - {""}),
         "sup": sorted({dominio(x) for x in lista("sup")} - {""}),
     }
-    if len(alvos["chave"]) < 32:
+    if alvos["dom"] and len(alvos["chave"]) < 32:
         raise ValueError("lista sem chave")
     return alvos
 
@@ -103,7 +105,7 @@ def conferir_dns(alvos: dict, antes: dict) -> tuple[list[tuple[str, str]], dict]
     return achados, depois
 
 
-def mensagem(achados: list[tuple[str, str]], primeira: bool, de: str, para: str) -> EmailMessage:
+def mensagem(achados: list[tuple[str, str]], primeira: bool, de: str, para: str, marcas=()) -> EmailMessage:
     m = EmailMessage()
     n = len(achados)
     if n:
@@ -115,7 +117,8 @@ def mensagem(achados: list[tuple[str, str]], primeira: bool, de: str, para: str)
     partes = []
     if primeira:
         partes.append("Os alertas por e-mail estão ativos. A partir de agora, você recebe uma mensagem "
-                      "quando algo crítico atingir a sua lista." + (" Já há itens críticos:" if n else ""))
+                      "quando algo crítico atingir a sua lista."
+                      + (f" Marcas vigiadas: {', '.join(marcas)}." if marcas else "") + (" Já há itens críticos:" if n else ""))
     partes += [f"{t}\n{x}" for t, x in achados]
     partes.append(f"Abrir a central: {PAINEL}")
     m.set_content("\n\n".join(partes) + "\n")
@@ -133,27 +136,32 @@ def enviar(m: EmailMessage, env) -> None:
 
 
 def rodar(pasta: Path, env, agora: datetime) -> int:
-    falta = [k for k in ("CIBER_ALVOS", "SMTP_USER", "SMTP_PASSWORD", "ALERT_EMAIL_TO") if not env.get(k)]
+    falta = [k for k in ("SMTP_USER", "SMTP_PASSWORD", "ALERT_EMAIL_TO") if not env.get(k)]
     if falta:
         print("Alertas por e-mail desligados. Faltam os segredos: " + ", ".join(falta))
         return 0
+    modo = "segredo" if env.get("CIBER_ALVOS") else "publica"
+    print(f"Lista de alvos: {modo}.")
     try:
-        alvos = carregar_alvos(env["CIBER_ALVOS"])
+        alvos = carregar_alvos(env.get("CIBER_ALVOS") or PUBLICOS.read_text("utf-8"))
     except Exception:
         print("CIBER_ALVOS invalido: copie a lista de novo em Meus alvos.", file=sys.stderr)
         return 1
     dados, vivo, estado = ler(pasta / "dados.json"), ler(pasta / "vivo.json"), ler(pasta / "alertas.json")
+    if estado.get("modo") != modo:  # primeira vez, ou trocou de lista: confirma e reavalia tudo
+        estado = {}
     primeira = not estado
     achados = criticos(dados, vivo, alvos, set(estado.get("vistos", [])), agora)
     mudou, dns = conferir_dns(alvos, estado.get("dns", {}))
     achados = mudou + achados
     if achados or primeira:
         try:
-            enviar(mensagem(achados, primeira, env.get("SMTP_FROM") or env["SMTP_USER"], env["ALERT_EMAIL_TO"]), env)
+            enviar(mensagem(achados, primeira, env.get("SMTP_FROM") or env["SMTP_USER"], env["ALERT_EMAIL_TO"],
+                            sorted(f.capitalize() for f in alvos["forn"])), env)
         except Exception as e:  # so o tipo: a mensagem de erro pode conter enderecos
             print(f"Falha no envio do e-mail ({type(e).__name__}); nova tentativa na proxima rodada.", file=sys.stderr)
             return 1
-    gravar(pasta / "alertas.json", {"vistos": ids(dados, vivo), "dns": dns})
+    gravar(pasta / "alertas.json", {"modo": modo, "vistos": ids(dados, vivo), "dns": dns})
     print("Alertas verificados.")
     return 0
 
