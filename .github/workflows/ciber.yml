@@ -2,7 +2,8 @@ name: Central de ciberameacas
 
 # Coleta a cada 10 minutos e publica os dados na branch "ciber-dados", sempre
 # com um unico commit: a main nao recebe commits nem cresce por causa disso.
-# O painel (docs/ciber) le os dados dessa branch. Nao usa chaves nem o monitor.db.
+# O painel (docs/ciber) le os dados dessa branch. Nao usa o monitor.db.
+# A lista de alvos do e-mail fica so no segredo CIBER_ALVOS; logs e dados sao publicos.
 on:
   schedule:
     - cron: "*/10 * * * *"
@@ -27,23 +28,42 @@ jobs:
             docs/ciber
           sparse-checkout-cone-mode: true
           filter: blob:none
-      - name: Coletar e publicar
+      - name: Coletar
         run: |
           mkdir -p "$RUNNER_TEMP/dados"
           # Continua a partir da ultima coleta; na primeira vez, dos arquivos do repositorio.
           if git fetch --depth 1 origin ciber-dados; then
-            for f in dados.json vivo.json; do git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/dados/$f"; done
+            for f in dados.json vivo.json alertas.json; do
+              git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/dados/$f" || rm -f "$RUNNER_TEMP/dados/$f"
+            done
           else
             cp docs/ciber/dados.json docs/ciber/vivo.json "$RUNNER_TEMP/dados/"
           fi
-          falha=0; python3 ciber/coletar.py --dir "$RUNNER_TEMP/dados" || falha=1
+          python3 ciber/coletar.py --dir "$RUNNER_TEMP/dados"
+
+      # Sem o segredo CIBER_ALVOS, so avisa que os alertas estao desligados.
+      - name: Alertar por e-mail
+        if: ${{ !cancelled() }}
+        env:
+          CIBER_ALVOS: ${{ secrets.CIBER_ALVOS }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: python3 ciber/alertar.py --dir "$RUNNER_TEMP/dados"
+
+      # Publica mesmo se uma etapa acima falhou: o painel nao para por causa do e-mail.
+      - name: Publicar dados
+        if: ${{ !cancelled() }}
+        run: |
           origem="$(git remote get-url origin)"
           auth="$(git config --get http.https://github.com/.extraheader)"
           cd "$RUNNER_TEMP/dados"
           git init -q -b ciber-dados
-          git add dados.json vivo.json
+          git add ./*.json
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -qm "Dados de $(date -u '+%Y-%m-%d %H:%M UTC')"
           git -c http.https://github.com/.extraheader="$auth" push -qf "$origem" ciber-dados
-          exit $falha

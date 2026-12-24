@@ -25,3 +25,13 @@ fica só no navegador dela.
 
 `mapa.json` foi gerado de world-atlas 110m (Natural Earth, domínio público). O SANS ISC recusa acesso
 automatizado e por isso aparece só como link no guia.
+
+## Alertas por e-mail
+
+`ciber/alertar.py` roda depois de cada coleta e envia e-mail só quando algo **crítico** novo atinge a lista.
+Segredos: `CIBER_ALVOS` (botão "Copiar minha lista", em Meus alvos) e os mesmos `SMTP_USER`, `SMTP_PASSWORD`
+e `ALERT_EMAIL_TO` do monitor de licitações. Sem eles, a etapa apenas avisa que está desligada.
+
+Repositório e logs são públicos: o script não imprime lista, destinatários nem o que casou. O estado
+(`alertas.json`) guarda os ids de todos os eventos vistos e HMACs do DNS, com chave que só existe no segredo.
+Para desligar, apague o segredo `CIBER_ALVOS`.
